@@ -1,17 +1,20 @@
 {
   "expo": {
-    "name": "Nabuuma-Mobile",
-    "slug": "Nabuuma-Mobile",
+    "name": "Nabuuma",
+    "slug": "nabuuma-mobile",
     "version": "1.0.0",
     "orientation": "portrait",
+    "scheme": "nabuuma",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.nabuuma.app"
     },
     "android": {
+      "package": "com.nabuuma.app",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#F8FAFC",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -20,6 +23,15 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
-    }
+    },
+    "plugins": [
+      [
+        "react-native-auth0",
+        {
+          "domain": "dev-lhgi27ewkdcqtyek.us.auth0.com",
+          "customScheme": "nabuuma"
+        }
+      ]
+    ]
   }
 }

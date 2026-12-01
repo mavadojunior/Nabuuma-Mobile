@@ -1,0 +1,26 @@
+name: Mobile Source Gate
+
+on:
+  pull_request:
+    branches: [main, master, feat/mobile-android-ci]
+  push:
+    branches: [main, master, feat/mobile-android-ci]
+
+permissions:
+  contents: read
+
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run test:academy-client
+      - run: npx expo install --check
+      - run: npx expo-doctor@latest

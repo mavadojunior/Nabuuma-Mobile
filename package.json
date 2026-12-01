@@ -3,10 +3,13 @@
   "version": "1.0.0",
   "main": "index.ts",
   "dependencies": {
-    "expo": "~58.0.24",
+    "expo": "~58.1.0",
+    "expo-dev-client": "~58.0.22",
     "expo-status-bar": "~58.0.5",
+    "expo-system-ui": "~58.0.7",
     "react": "19.3.0",
-    "react-native": "0.88.1"
+    "react-native": "0.88.1",
+    "react-native-auth0": "^6.2.0"
   },
   "devDependencies": {
     "@types/react": "~19.3.0",
@@ -14,9 +17,18 @@
   },
   "scripts": {
     "start": "expo start",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
-    "web": "expo start --web"
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "web": "expo start --web",
+    "test:api-client": "node scripts/test-academy-client.mjs",
+    "typecheck": "tsc --noEmit",
+    "test:academy-client": "node scripts/test-academy-client.mjs",
+    "verify:mobile-source": "npm run typecheck && npm run test:academy-client && npx expo install --check"
   },
-  "private": true
+  "private": true,
+  "overrides": {
+    "@expo/fingerprint": {
+      "minimatch": "11.0.1"
+    }
+  }
 }

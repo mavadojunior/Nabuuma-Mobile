@@ -1,0 +1,76 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+import ts from "typescript";
+
+const source = await readFile(new URL("../src/api/academy-client.ts", import.meta.url), "utf8");
+const compiled = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022 } }).outputText;
+const path = join(tmpdir(), "nabuuma-academy-client-test.mjs");
+await (await import("node:fs/promises")).writeFile(path, compiled);
+const { AcademyApiClient } = await import(pathToFileURL(path).href);
+const original = globalThis.fetch;
+let calls = 0;
+let requestURL;
+let requestHeaders;
+const course = { id: "course-1", title: "Coffee", description: "Basics", isPublished: true };
+const client = new AcademyApiClient("https://api.example.test////", async () => "synthetic-token");
+try {
+  globalThis.fetch = async (url, options) => { calls++; requestURL = String(url); requestHeaders = options.headers; return new Response(JSON.stringify({ data: [course] }), { status: 200 }); };
+  assert.deepEqual(await client.listPublishedCourses(), [course]);
+  assert.equal(requestURL, "https://api.example.test/api/v1/academy/courses", "route and base URL normalization exactly match backend");
+  assert.equal(requestHeaders.Authorization, "Bearer synthetic-token");
+  assert.equal(requestHeaders.Accept, "application/json");
+
+  globalThis.fetch = async () => new Response("{}", { status: 401 });
+  await assert.rejects(client.listPublishedCourses(), error => error.code === "UNAUTHENTICATED" && error.status === 401);
+  globalThis.fetch = async () => new Response("{}", { status: 403 });
+  await assert.rejects(client.listPublishedCourses(), error => error.code === "FORBIDDEN" && error.status === 403);
+  globalThis.fetch = async () => new Response("bad", { status: 200 });
+  await assert.rejects(client.listPublishedCourses(), error => error.code === "INVALID_RESPONSE");
+  globalThis.fetch = async () => new Response(JSON.stringify({ data: [{ id: 2 }] }), { status: 200 });
+  await assert.rejects(client.listPublishedCourses(), error => error.code === "INVALID_RESPONSE");
+  globalThis.fetch = async () => { throw new Error("sensitive transport detail"); };
+  await assert.rejects(client.listPublishedCourses(), error => error.code === "NETWORK" && !error.message.includes("sensitive"));
+  await assert.rejects(new AcademyApiClient("https://api.example.test", async () => null).listPublishedCourses(), error => error.code === "AUTH_REQUIRED");
+  await assert.rejects(new AcademyApiClient("https://api.example.test", async () => { throw new Error("secret token details"); }).listPublishedCourses(), error => error.code === "UNAUTHENTICATED" && !error.message.includes("secret"));
+  assert.equal(calls, 1, "no request is sent without a token or when token acquisition fails");
+  globalThis.fetch = async () => new Response("{}", { status: 500 });
+  await assert.rejects(client.listPublishedCourses(), error => error.code === "HTTP_ERROR" && error.status === 500);
+  assert.throws(() => new AcademyApiClient("file:///private", async () => "token"));
+  assert.throws(() => new AcademyApiClient("http://api.example.test", async () => "token"), /HTTPS/);
+  assert.doesNotThrow(() => new AcademyApiClient("http://127.0.0.1:8080", async () => "token"));
+  assert.throws(() => new AcademyApiClient("https://user:pass@api.example.test", async () => "token"), /credentials/);
+  assert.throws(() => new AcademyApiClient("https://api.example.test/path", async () => "token"), /path/);
+  assert.throws(() => new AcademyApiClient("https://api.example.test/?key=value", async () => "token"), /query/);
+  assert.throws(() => new AcademyApiClient("https://api.example.test/#fragment", async () => "token"), /fragment/);
+  globalThis.fetch = async (_url, options) => { requestHeaders = options.headers; return new Response(JSON.stringify({ data: [course] }), { status: 200 }); };
+  const whitespaceToken = new AcademyApiClient("https://api.example.test", async () => "  token-with-space  ");
+  await whitespaceToken.listPublishedCourses();
+  assert.equal(requestHeaders.Authorization, "Bearer token-with-space", "Bearer prefix is applied exactly once and token whitespace trimmed");
+
+  const eas = JSON.parse(await readFile(new URL("../eas.json", import.meta.url), "utf8"));
+  assert.equal(eas.build.development.developmentClient, true);
+  assert.equal(eas.build.development.distribution, "internal");
+  assert.equal(eas.build.development.android.buildType, "apk");
+  assert.equal(eas.build.development.environment, "development");
+  assert.equal(eas.build.preview.environment, "preview");
+  assert.equal(eas.build.production.environment, "production");
+  const handoff = await readFile(new URL("../RELEASE-HANDOFF.md", import.meta.url), "utf8");
+  for (const name of ["EXPO_PUBLIC_AUTH0_DOMAIN", "EXPO_PUBLIC_AUTH0_AUDIENCE", "EXPO_PUBLIC_AUTH0_CLIENT_ID", "EXPO_PUBLIC_NABUUMA_API_BASE_URL"]) assert.ok(handoff.includes(name));
+  const app = await readFile(new URL("../App.tsx", import.meta.url), "utf8");
+  assert.ok(app.includes("EXPO_PUBLIC_NABUUMA_API_BASE_URL"), "API base URL is explicitly required by the app");
+  assert.ok(app.includes("new AcademyApiClient"), "App uses the typed API client");
+  assert.ok(app.includes("credentials.accessToken"), "Auth0 SDK access token is used");
+  assert.ok(!app.includes("console.log(credentials.accessToken)"), "access token is not logged");
+  assert.ok(app.includes('title={academyLoading ? "Loading courses..." : "Browse courses"}'), "signed-in learner has an actionable course-browsing control");
+  assert.ok(app.includes("void handleLoadCourses();"), "course-browsing control invokes the API request");
+  assert.ok(app.includes("courses.map((course)"), "published courses are rendered for the learner");
+  const envExample = await readFile(new URL("../.env.example", import.meta.url), "utf8");
+  assert.ok(envExample.includes("EXPO_PUBLIC_NABUUMA_API_BASE_URL="), "deployment API endpoint is documented without hard-coding one");
+  console.log("ACADEMY_API_CLIENT=PASS assertions=39 skipped=0");
+} finally {
+  globalThis.fetch = original;
+  await (await import("node:fs/promises")).rm(path, { force: true });
+}
