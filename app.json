@@ -19,7 +19,8 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "minSdkVersion": 26
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -30,6 +31,14 @@
         {
           "domain": "dev-lhgi27ewkdcqtyek.us.auth0.com",
           "customScheme": "nabuuma"
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "minSdkVersion": 26
+          }
         }
       ]
     ]
