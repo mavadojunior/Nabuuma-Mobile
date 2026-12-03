@@ -81,6 +81,9 @@ jobs:
       - name: Generate Android project
         run: npx expo prebuild --platform android --no-install --clean
 
+      - name: Verify generated Android security configuration
+        run: node scripts/test-android-release-security-plugin.mjs --generated
+
       - name: Assemble debug APK
         working-directory: android
         run: ./gradlew --no-daemon assembleDebug
