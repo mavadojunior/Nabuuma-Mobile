@@ -59,7 +59,7 @@ jobs:
         run: npm run verify:mobile-source
 
       - name: Generate Android project
-        run: npx expo prebuild --platform android --no-install
+        run: npx expo prebuild --platform android --no-install --clean
 
       - name: Assemble debug APK
         working-directory: android

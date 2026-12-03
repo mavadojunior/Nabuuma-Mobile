@@ -1,0 +1,100 @@
+name: iOS CNG Build
+
+on:
+  pull_request:
+    branches: [main, master, feat/mobile-android-ci]
+  push:
+    branches: [main, master, feat/mobile-android-ci]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-cng-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ios-simulator:
+    runs-on: xcode-27
+    timeout-minutes: 60
+    env:
+      EXPO_PUBLIC_AUTH0_DOMAIN: ${{ vars.EXPO_PUBLIC_AUTH0_DOMAIN }}
+      EXPO_PUBLIC_AUTH0_AUDIENCE: ${{ vars.EXPO_PUBLIC_AUTH0_AUDIENCE }}
+      EXPO_PUBLIC_AUTH0_CLIENT_ID: ${{ vars.EXPO_PUBLIC_AUTH0_CLIENT_ID }}
+      EXPO_PUBLIC_NABUUMA_API_BASE_URL: ${{ vars.EXPO_PUBLIC_NABUUMA_API_BASE_URL }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Report Apple build toolchain
+        run: |
+          xcodebuild -version
+          ruby --version
+          pod --version
+
+      - name: Verify public Auth0 configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in EXPO_PUBLIC_AUTH0_DOMAIN EXPO_PUBLIC_AUTH0_AUDIENCE EXPO_PUBLIC_AUTH0_CLIENT_ID; do
+            if [[ -z "${!name:-}" ]]; then
+              echo "Required GitHub repository variable is missing: $name" >&2
+              exit 1
+            fi
+          done
+          echo "Auth0 public configuration: present"
+          if [[ -z "${EXPO_PUBLIC_NABUUMA_API_BASE_URL:-}" ]]; then
+            echo "Academy API endpoint: not configured; this artifact is for auth/UI smoke testing only"
+          fi
+
+      - name: Install JavaScript dependencies
+        run: npm ci
+
+      - name: Validate mobile source
+        run: npm run verify:mobile-source
+
+      - name: Generate clean iOS project
+        run: npx expo prebuild --platform ios --no-install --clean
+
+      - name: Verify Auth0 callback configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f ios/Nabuuma/Info.plist
+          test -f ios/Nabuuma.xcodeproj/project.pbxproj
+          grep -q 'nabuuma' ios/Nabuuma/Info.plist
+          plutil -lint ios/Nabuuma/Info.plist
+
+      - name: Install CocoaPods dependencies
+        run: pod install --project-directory=ios
+
+      - name: Verify generated Xcode workspace and scheme
+        run: xcodebuild -list -workspace ios/Nabuuma.xcworkspace
+
+      - name: Build unsigned iOS Simulator app
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -workspace ios/Nabuuma.xcworkspace \
+            -scheme Nabuuma \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/nabuuma-ios-derived" \
+            CODE_SIGNING_ALLOWED=NO \
+            build | tee "$RUNNER_TEMP/nabuuma-ios-build.log"
+
+      - name: Upload iOS Simulator build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nabuuma-ios-simulator-debug
+          path: ${{ runner.temp }}/nabuuma-ios-derived/Build/Products/Debug-iphonesimulator/Nabuuma.app
+          if-no-files-found: error
+          retention-days: 7
