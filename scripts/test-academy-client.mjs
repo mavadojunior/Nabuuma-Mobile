@@ -110,6 +110,12 @@ try {
   await assert.rejects(client.listPublishedCourses(), (error) => error.code === "INVALID_RESPONSE");
   globalThis.fetch = async () => new Response(JSON.stringify({ data: [{ id: 7 }] }), { status: 200 });
   await assert.rejects(client.listPublishedCourses(), (error) => error.code === "INVALID_RESPONSE");
+  globalThis.fetch = async () => new Response(JSON.stringify({ data: [{ ...lesson, content: {} }] }), { status: 200 });
+  const legacyLessons = await client.listLessons("course-1");
+  assert.deepEqual(legacyLessons[0].content, { schemaVersion: 1, blocks: [] });
+  globalThis.fetch = async () => new Response(JSON.stringify({ data: [{ ...lesson, content: { schemaVersion: 1, blocks: [{ type: "html", html: "<script>unsafe()</script>" }] } }] }), { status: 200 });
+  const unsupportedLessons = await client.listLessons("course-1");
+  assert.deepEqual(unsupportedLessons[0].content, { schemaVersion: 1, blocks: [] });
   globalThis.fetch = async () => { throw new Error("sensitive transport detail"); };
   await assert.rejects(client.listPublishedCourses(), (error) => error.code === "NETWORK" && !error.message.includes("sensitive"));
 
@@ -156,7 +162,7 @@ try {
     "EXPO_PUBLIC_NABUUMA_API_BASE_URL",
   ]) assert.ok(handoff.includes(name));
 
-  console.log("ACADEMY_LEARNER_JOURNEY=PASS assertions=57 skipped=0");
+  console.log("ACADEMY_LEARNER_JOURNEY=PASS assertions=59 skipped=0");
 } finally {
   globalThis.fetch = originalFetch;
   await rm(path, { force: true });

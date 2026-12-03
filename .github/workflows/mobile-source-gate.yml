@@ -22,5 +22,6 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run test:academy-client
+      - run: npm run test:android-security
       - run: npx expo install --check
       - run: npx expo-doctor@latest

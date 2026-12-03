@@ -5,11 +5,22 @@ export interface AcademyCourse {
   readonly isPublished: boolean;
 }
 
+export type AcademyLessonContentBlock =
+  | { readonly type: "heading"; readonly level: 2 | 3; readonly text: string }
+  | { readonly type: "paragraph"; readonly text: string }
+  | { readonly type: "list"; readonly ordered: boolean; readonly items: readonly string[] }
+  | { readonly type: "callout"; readonly tone: "NOTE" | "KEY_POINT" | "CAUTION"; readonly title?: string; readonly text: string };
+
+export interface AcademyLessonContent {
+  readonly schemaVersion: 1;
+  readonly blocks: readonly AcademyLessonContentBlock[];
+}
+
 export interface AcademyLesson {
   readonly id: string;
   readonly courseId: string;
   readonly title: string;
-  readonly content: unknown;
+  readonly content: AcademyLessonContent;
   readonly sequenceNumber: number;
   readonly estimatedDurationMinutes?: number;
   readonly isPublished: boolean;
@@ -80,15 +91,73 @@ const parseCourse = (value: unknown): AcademyCourse => {
   return { id: row.id, title: row.title, description: row.description, isPublished: row.isPublished };
 };
 
+const EMPTY_ACADEMY_LESSON_CONTENT: AcademyLessonContent = {
+  schemaVersion: 1,
+  blocks: [],
+};
+
+const isLessonText = (value: unknown): value is string =>
+  typeof value === "string" && value.trim().length > 0 && value.trim().length <= 10_000;
+
+const hasOnlyKeys = (row: Record<string, unknown>, keys: readonly string[]): boolean =>
+  Object.keys(row).every((key) => keys.includes(key));
+
+const parseLessonContent = (value: unknown): AcademyLessonContent => {
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    return EMPTY_ACADEMY_LESSON_CONTENT;
+  }
+  const row = value as Record<string, unknown>;
+  if (row.schemaVersion !== 1 || !Array.isArray(row.blocks) || row.blocks.length > 80 ||
+      !hasOnlyKeys(row, ["schemaVersion", "blocks"])) {
+    return EMPTY_ACADEMY_LESSON_CONTENT;
+  }
+
+  const blocks: AcademyLessonContentBlock[] = [];
+  for (const value of row.blocks) {
+    if (!value || typeof value !== "object" || Array.isArray(value)) {
+      return EMPTY_ACADEMY_LESSON_CONTENT;
+    }
+    const block = value as Record<string, unknown>;
+    if (block.type === "heading" && (block.level === 2 || block.level === 3) &&
+        isLessonText(block.text) && hasOnlyKeys(block, ["type", "level", "text"])) {
+      blocks.push({ type: "heading", level: block.level, text: block.text.trim() });
+      continue;
+    }
+    if (block.type === "paragraph" && isLessonText(block.text) &&
+        hasOnlyKeys(block, ["type", "text"])) {
+      blocks.push({ type: "paragraph", text: block.text.trim() });
+      continue;
+    }
+    if (block.type === "list" && typeof block.ordered === "boolean" &&
+        Array.isArray(block.items) && block.items.length >= 1 && block.items.length <= 40 &&
+        block.items.every(isLessonText) && hasOnlyKeys(block, ["type", "ordered", "items"])) {
+      blocks.push({ type: "list", ordered: block.ordered, items: block.items.map((item: string) => item.trim()) });
+      continue;
+    }
+    if (block.type === "callout" && ["NOTE", "KEY_POINT", "CAUTION"].includes(String(block.tone)) &&
+        isLessonText(block.text) &&
+        (block.title === undefined || isLessonText(block.title)) &&
+        hasOnlyKeys(block, ["type", "tone", "title", "text"])) {
+      blocks.push({
+        type: "callout",
+        tone: block.tone as "NOTE" | "KEY_POINT" | "CAUTION",
+        ...(typeof block.title === "string" ? { title: block.title.trim() } : {}),
+        text: block.text.trim(),
+      });
+      continue;
+    }
+    return EMPTY_ACADEMY_LESSON_CONTENT;
+  }
+
+  return { schemaVersion: 1, blocks };
+};
+
 const parseLesson = (value: unknown): AcademyLesson => {
   const row = asRecord(value);
   if (typeof row.id !== "string" || typeof row.courseId !== "string" ||
       typeof row.title !== "string" || typeof row.sequenceNumber !== "number" ||
       typeof row.isPublished !== "boolean") {
     throw new AcademyApiError("INVALID_RESPONSE", "Academy lesson payload is invalid.");
-  }
-  if (row.content !== undefined && (row.content === null || typeof row.content !== "object" || Array.isArray(row.content))) {
-    throw new AcademyApiError("INVALID_RESPONSE", "Academy lesson content is invalid.");
   }
   if (row.estimatedDurationMinutes !== undefined && typeof row.estimatedDurationMinutes !== "number") {
     throw new AcademyApiError("INVALID_RESPONSE", "Academy lesson duration is invalid.");
@@ -97,7 +166,7 @@ const parseLesson = (value: unknown): AcademyLesson => {
     id: row.id,
     courseId: row.courseId,
     title: row.title,
-    content: row.content ?? {},
+    content: parseLessonContent(row.content),
     sequenceNumber: row.sequenceNumber,
     ...(typeof row.estimatedDurationMinutes === "number" ? { estimatedDurationMinutes: row.estimatedDurationMinutes } : {}),
     isPublished: row.isPublished,

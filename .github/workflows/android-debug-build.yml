@@ -4,6 +4,12 @@ on:
   push:
     branches: [main, master, feat/mobile-android-ci]
   workflow_dispatch:
+    inputs:
+      api_base_url:
+        description: "Optional API origin for this Android debug APK. Use http://127.0.0.1:3000 when the API runs locally on the same Android device, or an HTTPS origin."
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -20,7 +26,7 @@ jobs:
       EXPO_PUBLIC_AUTH0_DOMAIN: ${{ vars.EXPO_PUBLIC_AUTH0_DOMAIN }}
       EXPO_PUBLIC_AUTH0_AUDIENCE: ${{ vars.EXPO_PUBLIC_AUTH0_AUDIENCE }}
       EXPO_PUBLIC_AUTH0_CLIENT_ID: ${{ vars.EXPO_PUBLIC_AUTH0_CLIENT_ID }}
-      EXPO_PUBLIC_NABUUMA_API_BASE_URL: ${{ vars.EXPO_PUBLIC_NABUUMA_API_BASE_URL }}
+      EXPO_PUBLIC_NABUUMA_API_BASE_URL: ${{ inputs.api_base_url || vars.EXPO_PUBLIC_NABUUMA_API_BASE_URL }}
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -50,6 +56,20 @@ jobs:
           echo "Auth0 public configuration: present"
           if [[ -z "${EXPO_PUBLIC_NABUUMA_API_BASE_URL:-}" ]]; then
             echo "Academy API endpoint: not configured; this artifact is for auth/UI smoke testing only"
+          else
+            node <<'NODE'
+          const raw = process.env.EXPO_PUBLIC_NABUUMA_API_BASE_URL.trim();
+          let url;
+          try { url = new URL(raw); } catch { throw new Error('Academy API base URL must be an absolute URL'); }
+          const loopback = ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname);
+          if (url.protocol !== 'https:' && !(url.protocol === 'http:' && loopback)) {
+            throw new Error('Academy API URL must use HTTPS, except HTTP loopback for this debug build');
+          }
+          if (!url.host || url.username || url.password || url.search || url.hash || (url.pathname && url.pathname !== '/')) {
+            throw new Error('Academy API URL must be an origin without credentials, path, query, or fragment');
+          }
+          console.log(`Academy API endpoint policy: PASS (${loopback ? 'loopback debug' : 'HTTPS'})`);
+          NODE
           fi
 
       - name: Install dependencies
@@ -68,7 +88,7 @@ jobs:
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: nabuuma-android-debug-smoke-test
+          name: nabuuma-android-debug
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 7

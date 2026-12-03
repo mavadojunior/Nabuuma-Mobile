@@ -39,7 +39,8 @@
             "minSdkVersion": 26
           }
         }
-      ]
+      ],
+      "./plugins/with-android-release-security"
     ]
   }
 }

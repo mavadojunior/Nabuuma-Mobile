@@ -24,7 +24,8 @@
     "test:api-client": "node scripts/test-academy-client.mjs",
     "typecheck": "tsc --noEmit",
     "test:academy-client": "node scripts/test-academy-client.mjs",
-    "verify:mobile-source": "npm run typecheck && npm run test:academy-client && npx expo install --check"
+    "verify:mobile-source": "npm run typecheck && npm run test:academy-client && npx expo install --check && npm run test:android-security",
+    "test:android-security": "node scripts/test-android-release-security-plugin.mjs"
   },
   "private": true,
   "overrides": {

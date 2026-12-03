@@ -17,6 +17,7 @@ import {
   type AcademyCourse,
   type AcademyEnrolment,
   type AcademyLesson,
+  type AcademyLessonContent,
 } from "./src/api/academy-client";
 import { Auth0Provider, useAuth0 } from "react-native-auth0";
 
@@ -34,49 +35,39 @@ const domain = requireConfiguration(AUTH0_DOMAIN, "EXPO_PUBLIC_AUTH0_DOMAIN");
 const clientId = requireConfiguration(AUTH0_CLIENT_ID, "EXPO_PUBLIC_AUTH0_CLIENT_ID");
 const audience = requireConfiguration(AUTH0_AUDIENCE, "EXPO_PUBLIC_AUTH0_AUDIENCE");
 
-const getLessonBlocks = (content: unknown): unknown[] | null => {
-  if (!content || typeof content !== "object" || Array.isArray(content)) return null;
-  const record = content as Record<string, unknown>;
-  if (record.schemaVersion !== 1 || !Array.isArray(record.blocks)) return null;
-  return record.blocks;
-};
-
-const renderLessonContent = (content: unknown): ReactNode => {
-  const blocks = getLessonBlocks(content);
-  if (!blocks?.length) {
+const renderLessonContent = (content: AcademyLessonContent): ReactNode => {
+  if (content.blocks.length === 0) {
     return <Text style={styles.mutedText}>Lesson content is not available in this format yet.</Text>;
   }
 
-  return blocks.map((value, index) => {
-    if (!value || typeof value !== "object" || Array.isArray(value)) return null;
-    const block = value as Record<string, unknown>;
-    if (block.type === "heading" && typeof block.text === "string") {
-      return <Text key={index} style={styles.lessonHeading}>{block.text}</Text>;
+  return content.blocks.map((block, index) => {
+    if (block.type === "heading") {
+      return (
+        <Text key={index} style={block.level === 2 ? styles.lessonHeading : styles.lessonSubheading}>
+          {block.text}
+        </Text>
+      );
     }
-    if (block.type === "paragraph" && typeof block.text === "string") {
+    if (block.type === "paragraph") {
       return <Text key={index} style={styles.lessonParagraph}>{block.text}</Text>;
     }
-    if (block.type === "list" && Array.isArray(block.items)) {
-      const items = block.items.filter((item): item is string => typeof item === "string");
+    if (block.type === "list") {
       return (
         <View key={index} style={styles.lessonList}>
-          {items.map((item, itemIndex) => (
+          {block.items.map((item, itemIndex) => (
             <Text key={index + "-" + itemIndex} style={styles.lessonParagraph}>
-              {(block.ordered === true ? (itemIndex + 1) + ". " : "• ") + item}
+              {(block.ordered ? (itemIndex + 1) + ". " : "• ") + item}
             </Text>
           ))}
         </View>
       );
     }
-    if (block.type === "callout" && typeof block.text === "string") {
-      return (
-        <View key={index} style={styles.callout}>
-          {typeof block.title === "string" ? <Text style={styles.calloutTitle}>{block.title}</Text> : null}
-          <Text style={styles.lessonParagraph}>{block.text}</Text>
-        </View>
-      );
-    }
-    return null;
+    return (
+      <View key={index} style={block.tone === "CAUTION" ? styles.calloutCaution : styles.callout}>
+        {block.title ? <Text style={styles.calloutTitle}>{block.title}</Text> : null}
+        <Text style={styles.lessonParagraph}>{block.text}</Text>
+      </View>
+    );
   });
 };
 
@@ -405,9 +396,11 @@ const styles = StyleSheet.create({
   courseDescription: { marginTop: 6, color: "#475569", fontSize: 14 },
   lessonCard: { width: "100%", marginVertical: 8, padding: 16, borderRadius: 12, backgroundColor: "#FFFFFF" },
   lessonHeading: { marginTop: 8, marginBottom: 6, color: "#0F172A", fontSize: 16, fontWeight: "700" },
+  lessonSubheading: { marginTop: 7, marginBottom: 4, color: "#1E293B", fontSize: 15, fontWeight: "600" },
   lessonParagraph: { marginTop: 6, color: "#334155", fontSize: 14, lineHeight: 21 },
   lessonList: { marginTop: 4, marginLeft: 8 },
   callout: { marginTop: 10, padding: 12, borderLeftWidth: 3, borderLeftColor: "#0F766E", backgroundColor: "#F1F5F9" },
+  calloutCaution: { marginTop: 10, padding: 12, borderLeftWidth: 3, borderLeftColor: "#B45309", backgroundColor: "#FFFBEB" },
   calloutTitle: { color: "#0F172A", fontWeight: "700" },
   certificateCard: { width: "100%", marginVertical: 8, padding: 16, borderRadius: 12, backgroundColor: "#ECFDF5" },
   certificateTitle: { color: "#065F46", fontSize: 16, fontWeight: "700" },
