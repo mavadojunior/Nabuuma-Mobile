@@ -145,7 +145,7 @@ try {
   const envExample = await readFile(new URL("../.env.example", import.meta.url), "utf8");
   assert.ok(envExample.includes("EXPO_PUBLIC_NABUUMA_API_BASE_URL="));
   const expoConfig = JSON.parse(await readFile(new URL("../app.json", import.meta.url), "utf8"));
-  assert.equal(expoConfig.expo.android.minSdkVersion, 26, "Auth0 Android minimum SDK must remain explicitly supported");
+  assert.equal(expoConfig.expo.android.minSdkVersion, undefined, "Expo app config must not contain the unsupported android.minSdkVersion field");
   const buildProperties = expoConfig.expo.plugins.find((entry) => Array.isArray(entry) && entry[0] === "expo-build-properties");
   assert.equal(buildProperties?.[1]?.android?.minSdkVersion, 26, "Gradle must receive the Auth0-compatible Android minimum SDK");
   const handoff = await readFile(new URL("../RELEASE-HANDOFF.md", import.meta.url), "utf8");
