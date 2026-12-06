@@ -20,6 +20,7 @@ jobs:
           node-version: "22"
           cache: npm
       - run: npm ci
+      - run: npm run test:local-api-preflight
       - run: npm run typecheck
       - run: npm run test:academy-client
       - run: npm run test:android-security
