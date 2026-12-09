@@ -35,7 +35,7 @@ jobs:
           libreoffice --version
           pdfinfo -v
           pdffonts -v
-          epubcheck --version
+          dpkg-query -W -f='EPUBCheck package version: ${Version}' epubcheck
       - name: Build DOCX and EPUB from the frozen Markdown source
         shell: bash
         run: |
