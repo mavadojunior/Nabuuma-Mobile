@@ -1,0 +1,97 @@
+name: Timeless Edition v8 proof build
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: timeless-edition-v8-proof-build
+  cancel-in-progress: false
+jobs:
+  build-and-validate:
+    name: Build and validate review proofs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      SOURCE_MD: 03_working_build/publication_candidate_v8.md
+      STAGING_DIR: staging/v8-proof
+    steps:
+      - name: Check out the frozen working candidate
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Confirm source exists and record its identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s "$SOURCE_MD"
+          mkdir -p "$STAGING_DIR"
+          sha256sum "$SOURCE_MD" | tee "$STAGING_DIR/source.sha256"
+          test "$(sha256sum "$SOURCE_MD" | awk '{print $1}')" = "7b225944f82e67c84d2214950c5fd45837ae8911065e2d369decc195878012db"
+      - name: Install document build and validation tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends pandoc libreoffice-writer poppler-utils epubcheck unzip zip
+          pandoc --version
+          libreoffice --version
+          pdfinfo -v
+          pdffonts -v
+          epubcheck --version
+      - name: Build DOCX and EPUB from the frozen Markdown source
+        shell: bash
+        run: |
+          set -euo pipefail
+          pandoc "$SOURCE_MD" --from=gfm --to=docx --output="$STAGING_DIR/Secrets_of_Head_Baristas_v8_proof.docx"
+          pandoc "$SOURCE_MD" --from=gfm --to=epub3 --output="$STAGING_DIR/Secrets_of_Head_Baristas_v8.epub"
+      - name: Build print PDF from the generated DOCX
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/lo-profile" "$RUNNER_TEMP/pdf-export"
+          libreoffice -env:UserInstallation="file://$RUNNER_TEMP/lo-profile" --headless --convert-to pdf --outdir "$RUNNER_TEMP/pdf-export" "$STAGING_DIR/Secrets_of_Head_Baristas_v8_proof.docx"
+          test -s "$RUNNER_TEMP/pdf-export/Secrets_of_Head_Baristas_v8_proof.pdf"
+          cp "$RUNNER_TEMP/pdf-export/Secrets_of_Head_Baristas_v8_proof.pdf" "$STAGING_DIR/Secrets_of_Head_Baristas_v8_print.pdf"
+      - name: Validate formats, inspect PDF metadata and calculate hashes
+        shell: bash
+        run: |
+          set -euo pipefail
+          DOCX="$STAGING_DIR/Secrets_of_Head_Baristas_v8_proof.docx"
+          PDF="$STAGING_DIR/Secrets_of_Head_Baristas_v8_print.pdf"
+          EPUB="$STAGING_DIR/Secrets_of_Head_Baristas_v8.epub"
+          for file in "$DOCX" "$PDF" "$EPUB"; do
+            test -s "$file"
+            bytes="$(wc -c < "$file" | tr -d ' ')"
+            test "$bytes" -gt 1024
+          done
+          unzip -t "$DOCX"
+          unzip -t "$EPUB"
+          epubcheck "$EPUB"
+          pdfinfo "$PDF" | tee "$STAGING_DIR/pdfinfo.txt"
+          pdffonts "$PDF" | tee "$STAGING_DIR/pdffonts.txt"
+          pages="$(pdfinfo "$PDF" | awk '/^Pages:/ {print $2}')"
+          test -n "$pages"
+          test "$pages" -gt 0
+          (
+            cd "$STAGING_DIR"
+            sha256sum Secrets_of_Head_Baristas_v8_proof.docx Secrets_of_Head_Baristas_v8_print.pdf Secrets_of_Head_Baristas_v8.epub > SHA256SUMS.txt
+            sha256sum -c SHA256SUMS.txt
+          )
+          {
+            echo "Build outputs (review only)"
+            echo "DOCX bytes: $(wc -c < "$DOCX" | tr -d ' ')"
+            echo "PDF bytes: $(wc -c < "$PDF" | tr -d ' ')"
+            echo "EPUB bytes: $(wc -c < "$EPUB" | tr -d ' ')"
+            echo "PDF pages: $pages"
+            echo "Source SHA-256: $(awk '{print $1}' "$STAGING_DIR/source.sha256")"
+          } > "$STAGING_DIR/BUILD_SUMMARY.txt"
+      - name: Upload proof artifacts for human inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: timeless-edition-v8-proof-review
+          path: staging/v8-proof/
+          if-no-files-found: error
+          retention-days: 14
+      - name: State release boundary
+        if: always()
+        run: |
+          echo "This workflow only builds and uploads review artifacts."
+          echo "It does not approve, tag, publish, deploy, or close release gates."

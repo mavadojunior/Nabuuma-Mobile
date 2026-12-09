@@ -1,0 +1,2211 @@
+{
+  "schema_version": "1.0.0",
+  "build_id": "secrets-head-baristas-publication-candidate-v8",
+  "created_utc": "2026-12-08T20:31:28.390714+00:00",
+  "status": "STAGED — REVIEW CANDIDATE ONLY; NOT APPROVED FOR PUBLICATION OR EXPORT",
+  "source": {
+    "path": "/data/data/com.termux/files/home/Secrets_Of_Head_Baristas_Project/03_working_build/reconciled_manuscript_v7.md",
+    "sha256": "5064bfcf0e915ef83a55d7c6a21cc7085a34f8d94c44d37b8ae47fe1f3701851",
+    "bytes": 227722,
+    "v7_manifest": "/data/data/com.termux/files/home/Secrets_Of_Head_Baristas_Project/03_working_build/v7_build_manifest.json",
+    "v7_manifest_sha256": "69c7446aeb1a719284cf34d34f18ae9f072c9872ccbfe74fc57c0231462dcf38"
+  },
+  "output": {
+    "path": "/data/data/com.termux/files/home/Secrets_Of_Head_Baristas_Project/03_working_build/publication_candidate_v8.md",
+    "sha256": "7b225944f82e67c84d2214950c5fd45837ae8911065e2d369decc195878012db",
+    "bytes": 128566,
+    "lines": 2434
+  },
+  "composition": {
+    "method": "Exact section-boundary extraction only; no prose rewrite, OCR, regex recovery, factual correction, reparenting or claim upgrade.",
+    "retained_ranges_1based": [
+      [
+        35,
+        2290
+      ],
+      [
+        2337,
+        2515
+      ]
+    ],
+    "excluded_ranges_1based": [
+      [
+        1,
+        34
+      ],
+      [
+        2291,
+        2336
+      ],
+      [
+        2516,
+        2571
+      ],
+      [
+        2572,
+        2965
+      ]
+    ],
+    "excluded_sections": [
+      "Internal working-draft/publisher-review preface",
+      "37-row Human Review Register",
+      "Unplaced Retained-Source Reference Appendix",
+      "NOT FOR PUBLICATION controlled editorial query register and 345 individual queue items"
+    ],
+    "individual_queue_items_excluded": 345,
+    "queue_issue_ids": [
+      "AP-01",
+      "AP-02",
+      "AP-03",
+      "AP-05",
+      "AX-02",
+      "AX-03",
+      "AX-04",
+      "AX-05",
+      "AX-06",
+      "OTHER-38",
+      "OTHER-40",
+      "OTHER-41",
+      "OTHER-43",
+      "OTHER-44",
+      "OTHER-45",
+      "OTHER-46",
+      "OTHER-48",
+      "OTHER-49",
+      "OTHER-50",
+      "OTHER-51",
+      "OTHER-52",
+      "OTHER-53",
+      "OTHER-54",
+      "OTHER-56",
+      "OTHER-57",
+      "OTHER-58",
+      "OTHER-60",
+      "OTHER-61",
+      "OTHER-62",
+      "OTHER-63",
+      "OTHER-64",
+      "OTHER-65",
+      "OTHER-67",
+      "OTHER-68",
+      "OTHER-69",
+      "OTHER-70",
+      "OTHER-71",
+      "OTHER-72",
+      "OTHER-74",
+      "OTHER-75",
+      "OTHER-76",
+      "OTHER-77",
+      "OTHER-79",
+      "OTHER-80",
+      "OTHER-81",
+      "OTHER-82",
+      "OTHER-83",
+      "OTHER-84",
+      "OTHER-85",
+      "OTHER-86",
+      "OTHER-87",
+      "OTHER-88",
+      "OTHER-89",
+      "OTHER-91",
+      "OTHER-92",
+      "OTHER-93",
+      "OTHER-94",
+      "OTHER-95",
+      "OTHER-96",
+      "OTHER-98",
+      "OTHER-99",
+      "OTHER-100",
+      "OTHER-101",
+      "OTHER-102",
+      "OTHER-103",
+      "OTHER-105",
+      "OTHER-106",
+      "OTHER-107",
+      "OTHER-109",
+      "OTHER-110",
+      "OTHER-111",
+      "OTHER-113",
+      "OTHER-114",
+      "OTHER-115",
+      "OTHER-116",
+      "OTHER-117",
+      "OTHER-118",
+      "OTHER-120",
+      "OTHER-121",
+      "OTHER-122",
+      "OTHER-1",
+      "OTHER-4",
+      "OTHER-5",
+      "OTHER-6",
+      "OTHER-7",
+      "RECORD-123",
+      "RECORD-124",
+      "RECORD-125",
+      "RECORD-126",
+      "CTX-1",
+      "CTX-2",
+      "CTX-3",
+      "CTX-4",
+      "CTX-5",
+      "CTX-6",
+      "CTX-7",
+      "CTX-8",
+      "CTX-9",
+      "CTX-10",
+      "CTX-11",
+      "CTX-12",
+      "CTX-13",
+      "CTX-14",
+      "CTX-15",
+      "CTX-16",
+      "CTX-17",
+      "CTX-18",
+      "CTX-19",
+      "CTX-20",
+      "CTX-21",
+      "CTX-22",
+      "CTX-23",
+      "CTX-24",
+      "CTX-25",
+      "CTX-26",
+      "CTX-27",
+      "CTX-28",
+      "CTX-29",
+      "CTX-30",
+      "CTX-31",
+      "CTX-32",
+      "CTX-33",
+      "CTX-34",
+      "CTX-35",
+      "CTX-36",
+      "CTX-37",
+      "CH28-1",
+      "CH28-2",
+      "CH28-3",
+      "CH28-4",
+      "CH28-5",
+      "CH28-6",
+      "CH28-7",
+      "CH28-8",
+      "CH28-9",
+      "CH28-10",
+      "CH28-11",
+      "CH28-12",
+      "CH28-13",
+      "CH28-14",
+      "CH28-15",
+      "CH28-16",
+      "CH28-17",
+      "CH28-18",
+      "CH28-19",
+      "CH28-20",
+      "CH28-21",
+      "CH28-22",
+      "CH28-23",
+      "CH28-24",
+      "CH28-25",
+      "CH28-26",
+      "CH28-27",
+      "CH28-28",
+      "CH28-29",
+      "CH28-30",
+      "CH28-31",
+      "CH28-32",
+      "CH28-33",
+      "CH28-34",
+      "CH28-35",
+      "CH28-36",
+      "CH28-37",
+      "CH28-38",
+      "CH28-39",
+      "CH28-40",
+      "CH28-41",
+      "CH28-42",
+      "CH28-43",
+      "CH28-44",
+      "CH28-45",
+      "CH28-46",
+      "CH28-47",
+      "CH28-48",
+      "CH28-49",
+      "CH28-50",
+      "CH28-51",
+      "CH28-52",
+      "CH28-53",
+      "CH28-54",
+      "CH28-55",
+      "CH28-56",
+      "CH28-57",
+      "CH28-58",
+      "CH28-59",
+      "CH28-60",
+      "CH28-61",
+      "CH28-62",
+      "CH28-63",
+      "CH28-64",
+      "CH28-65",
+      "CH28-66",
+      "CH28-67",
+      "CH28-68",
+      "CH28-69",
+      "CH28-70",
+      "CH28-71",
+      "CH28-72",
+      "CH28-73",
+      "CH28-74",
+      "CH28-75",
+      "CH28-76",
+      "CH28-77",
+      "CH28-78",
+      "CH28-79",
+      "CH28-80",
+      "CH28-81",
+      "CH28-82",
+      "CH28-83",
+      "CH28-84",
+      "CH28-85",
+      "CH28-86",
+      "CH28-87",
+      "CH28-88",
+      "CH28-89",
+      "CH28-90",
+      "CH28-91",
+      "CH28-92",
+      "CH28-93",
+      "CH28-94",
+      "CH28-95",
+      "CH28-96",
+      "CH28-97",
+      "CH28-98",
+      "CH28-99",
+      "CH28-100",
+      "CH28-101",
+      "CH28-102",
+      "CH28-103",
+      "CH28-104",
+      "CH28-105",
+      "CH28-106",
+      "CH28-107",
+      "CH28-108",
+      "CH28-109",
+      "CH28-110",
+      "CH28-111",
+      "CH28-112",
+      "CH28-113",
+      "CH28-114",
+      "CH28-115",
+      "CH28-116",
+      "CH28-117",
+      "CH28-118",
+      "CH28-119",
+      "CH28-120",
+      "CH28-121",
+      "CH28-122",
+      "CH28-123",
+      "CH28-124",
+      "CH28-125",
+      "CH28-126",
+      "CH28-127",
+      "CH28-128",
+      "CH28-129",
+      "CH28-130",
+      "CH28-131",
+      "CH28-132",
+      "CH28-133",
+      "CH28-134",
+      "CH28-135",
+      "CH28-136",
+      "CH28-137",
+      "CH28-138",
+      "CH28-139",
+      "CH28-140",
+      "CH28-141",
+      "CH28-142",
+      "CH28-143",
+      "CH28-144",
+      "CH28-145",
+      "CH28-146",
+      "CH28-147",
+      "CH28-148",
+      "CH28-149",
+      "CH28-150",
+      "CH28-151",
+      "CH28-152",
+      "CH28-153",
+      "CH28-154",
+      "CH28-155",
+      "CH28-156",
+      "CH28-157",
+      "CH28-158",
+      "CH28-159",
+      "CH28-160",
+      "CH28-161",
+      "CH28-162",
+      "CH28-163",
+      "CH28-164",
+      "CH28-165",
+      "CH28-166",
+      "CH28-167",
+      "CH28-168",
+      "CH28-169",
+      "CH28-170",
+      "CH28-171",
+      "CH28-172",
+      "CH28-173",
+      "CH28-174",
+      "CH28-175",
+      "CH28-176",
+      "CH28-177",
+      "CH28-178",
+      "CH28-179",
+      "CH28-180",
+      "CH28-181",
+      "CH28-182",
+      "CH28-183",
+      "CH28-184",
+      "CH28-185",
+      "CH28-186",
+      "CH28-187",
+      "CH28-188",
+      "CH28-189",
+      "CH28-190",
+      "CH28-191",
+      "CH28-192",
+      "CH28-193",
+      "CH28-194",
+      "CH28-195",
+      "CH28-196",
+      "CH28-197",
+      "CH28-198",
+      "CH28-199",
+      "CH28-200",
+      "CH28-201",
+      "CH28-202",
+      "CH28-203",
+      "CH28-204",
+      "CH28-205",
+      "CH28-206",
+      "CH28-207",
+      "CH28-208",
+      "CH28-209",
+      "CH28-210",
+      "CH28-211",
+      "CH28-212",
+      "CH28-213",
+      "CH28-214",
+      "SVG-fig_2_1_seed_to_cup_flow.svg",
+      "SVG-fig_3_1_brewing_control_map.svg",
+      "SVG-fig_4_1_espresso_extraction_anatomy.svg",
+      "SVG-fig_5_1_milk_texturing_physics.svg",
+      "SVG-fig_5_2_13_method_extraction_matrix.svg"
+    ],
+    "human_review_residuals_not_resolved": 37,
+    "image_references_retained": [
+      "extracted_media/image1.png",
+      "extracted_media/image2.png"
+    ],
+    "missing_image_references": [],
+    "figure_titles_preserved": true,
+    "reserved_svg_embedded_or_approved": false,
+    "queue_items_verbatim": [
+      {
+        "id": "AP-01",
+        "source_line": 2615,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **AP-01** — verify Barista Darj identity, exact role, event and 2022 year from primary organiser evidence"
+      },
+      {
+        "id": "AP-02",
+        "source_line": 2616,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **AP-02** — verify the 2022 UAE title-holder from the primary organiser record"
+      },
+      {
+        "id": "AP-03",
+        "source_line": 2617,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **AP-03** — verify Sonam Sherpa identity, exact 2024 competition title, organiser and year"
+      },
+      {
+        "id": "AP-05",
+        "source_line": 2618,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **AP-05** — approve exact final attribution wording, citation and placement after author confirmation"
+      },
+      {
+        "id": "AX-02",
+        "source_line": 2619,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **AX-02** — verify APAX LAB / JAMM + TONIK mineral formulation, components, concentrations and units"
+      },
+      {
+        "id": "AX-03",
+        "source_line": 2620,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **AX-03** — verify exact dose, dose unit, water volume, concentration basis and preparation sequence"
+      },
+      {
+        "id": "AX-04",
+        "source_line": 2621,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **AX-04** — verify whether 70 °C belongs only to the cited recipe/event; do not generalize"
+      },
+      {
+        "id": "AX-05",
+        "source_line": 2622,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **AX-05** — verify recipe creator/owner, competition, organiser, year, permission and credit"
+      },
+      {
+        "id": "AX-06",
+        "source_line": 2623,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **AX-06** — approve final claim or retain a qualified editorial query until evidence is complete"
+      },
+      {
+        "id": "OTHER-38",
+        "source_line": 2624,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-38** — [Brewing Method] — source parent/group: V 60 POUR OVER; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-40",
+        "source_line": 2625,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-40** — [Time] — source parent/group: V 60 POUR OVER; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-41",
+        "source_line": 2626,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-41** — [Grind Size] — source parent/group: V 60 POUR OVER; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-43",
+        "source_line": 2627,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-43** — [Tools Required] — source parent/group: V 60 POUR OVER; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-44",
+        "source_line": 2628,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-44** — [Brewing Method] — source parent/group: 2. CHEMEX; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-45",
+        "source_line": 2629,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-45** — [Time] — source parent/group: 2. CHEMEX; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-46",
+        "source_line": 2630,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-46** — [Grind Size] — source parent/group: 2. CHEMEX; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-48",
+        "source_line": 2631,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-48** — [Common Beans] — source parent/group: 2. CHEMEX; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-49",
+        "source_line": 2632,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-49** — [Tools Required] — source parent/group: 2. CHEMEX; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-50",
+        "source_line": 2633,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-50** — [Coffee Response] — source parent/group: 2. CHEMEX; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-51",
+        "source_line": 2634,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-51** — [Brewing Method] — source parent/group: What is AeroPress?; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-52",
+        "source_line": 2635,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-52** — [Tools Required] — source parent/group: What is AeroPress?; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-53",
+        "source_line": 2636,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-53** — [Time] — source parent/group: What is AeroPress?; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-54",
+        "source_line": 2637,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-54** — [Grind Size] — source parent/group: What is AeroPress?; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-56",
+        "source_line": 2638,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-56** — [Brewing Method] — source parent/group: SIPHON (VACUUM BREWER); disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-57",
+        "source_line": 2639,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-57** — [Time] — source parent/group: SIPHON (VACUUM BREWER); disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-58",
+        "source_line": 2640,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-58** — [Grind Size] — source parent/group: SIPHON (VACUUM BREWER); disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-60",
+        "source_line": 2641,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-60** — [Common Beans] — source parent/group: SIPHON (VACUUM BREWER); disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-61",
+        "source_line": 2642,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-61** — [Tools Required] — source parent/group: SIPHON (VACUUM BREWER); disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-62",
+        "source_line": 2643,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-62** — [Coffee Response] — source parent/group: SIPHON (VACUUM BREWER); disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-63",
+        "source_line": 2644,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-63** — [Brewing Method] — source parent/group: FRENCH PRESS; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-64",
+        "source_line": 2645,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-64** — [Time] — source parent/group: FRENCH PRESS; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-65",
+        "source_line": 2646,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-65** — [Grind Size] — source parent/group: FRENCH PRESS; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-67",
+        "source_line": 2647,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-67** — [Common Beans] — source parent/group: FRENCH PRESS; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-68",
+        "source_line": 2648,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-68** — [Tools Required] — source parent/group: FRENCH PRESS; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-69",
+        "source_line": 2649,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-69** — [Coffee Response] — source parent/group: FRENCH PRESS; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-70",
+        "source_line": 2650,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-70** — [Brewing Method] — source parent/group: MOKA POT; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-71",
+        "source_line": 2651,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-71** — [Time] — source parent/group: MOKA POT; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-72",
+        "source_line": 2652,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-72** — [Grind Size] — source parent/group: MOKA POT; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-74",
+        "source_line": 2653,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-74** — [Tools Required] — source parent/group: MOKA POT; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-75",
+        "source_line": 2654,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-75** — [Brewing Method] — source parent/group: COLD BREW; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-76",
+        "source_line": 2655,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-76** — [Time] — source parent/group: COLD BREW; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-77",
+        "source_line": 2656,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-77** — [Grind Size] — source parent/group: COLD BREW; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-79",
+        "source_line": 2657,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-79** — [Common Beans] — source parent/group: COLD BREW; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-80",
+        "source_line": 2658,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-80** — [Coffee Response] — source parent/group: COLD BREW; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-81",
+        "source_line": 2659,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-81** — [Brewing Method] — source parent/group: COLD DRIP (KYOTO DRIP); disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-82",
+        "source_line": 2660,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-82** — [Time] — source parent/group: COLD DRIP (KYOTO DRIP); disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-83",
+        "source_line": 2661,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-83** — [Grind Size] — source parent/group: COLD DRIP (KYOTO DRIP); disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-84",
+        "source_line": 2662,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-84** — [Common Beans] — source parent/group: COLD DRIP (KYOTO DRIP); disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-85",
+        "source_line": 2663,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-85** — [Tools Required] — source parent/group: COLD DRIP (KYOTO DRIP); disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-86",
+        "source_line": 2664,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-86** — [Coffee Response] — source parent/group: COLD DRIP (KYOTO DRIP); disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-87",
+        "source_line": 2665,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-87** — [Brewing Method] — source parent/group: KALITA WAVE; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-88",
+        "source_line": 2666,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-88** — [Time] — source parent/group: KALITA WAVE; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-89",
+        "source_line": 2667,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-89** — [Grind Size] — source parent/group: KALITA WAVE; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-91",
+        "source_line": 2668,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-91** — [Common Beans] — source parent/group: KALITA WAVE; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-92",
+        "source_line": 2669,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-92** — [Tools Required] — source parent/group: KALITA WAVE; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-93",
+        "source_line": 2670,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-93** — [Coffee Response] — source parent/group: KALITA WAVE; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-94",
+        "source_line": 2671,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-94** — [Brewing Method] — source parent/group: TURKISH IBRIK (CEZVE); disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-95",
+        "source_line": 2672,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-95** — [Time] — source parent/group: TURKISH IBRIK (CEZVE); disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-96",
+        "source_line": 2673,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-96** — [Grind Size] — source parent/group: TURKISH IBRIK (CEZVE); disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-98",
+        "source_line": 2674,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-98** — [Common Beans] — source parent/group: TURKISH IBRIK (CEZVE); disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-99",
+        "source_line": 2675,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-99** — [Tools Required] — source parent/group: TURKISH IBRIK (CEZVE); disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-100",
+        "source_line": 2676,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-100** — [Coffee Response] — source parent/group: TURKISH IBRIK (CEZVE); disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-101",
+        "source_line": 2677,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-101** — [Brewing Method] — source parent/group: CLEVER DRIPPER; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-102",
+        "source_line": 2678,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-102** — [Time] — source parent/group: CLEVER DRIPPER; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-103",
+        "source_line": 2679,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-103** — [Grind Size] — source parent/group: CLEVER DRIPPER; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-105",
+        "source_line": 2680,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-105** — [Common Beans] — source parent/group: CLEVER DRIPPER; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-106",
+        "source_line": 2681,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-106** — [Tools Required] — source parent/group: CLEVER DRIPPER; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-107",
+        "source_line": 2682,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-107** — [Coffee Response] — source parent/group: CLEVER DRIPPER; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-109",
+        "source_line": 2683,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-109** — [Brewing Method] — source parent/group: VIETNAMESE PHIN FILTER; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-110",
+        "source_line": 2684,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-110** — [Time] — source parent/group: VIETNAMESE PHIN FILTER; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-111",
+        "source_line": 2685,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-111** — [Grind Size] — source parent/group: VIETNAMESE PHIN FILTER; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-113",
+        "source_line": 2686,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-113** — [Common Beans] — source parent/group: VIETNAMESE PHIN FILTER; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-114",
+        "source_line": 2687,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-114** — [Tools Required] — source parent/group: VIETNAMESE PHIN FILTER; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-115",
+        "source_line": 2688,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-115** — [Coffee Response] — source parent/group: VIETNAMESE PHIN FILTER; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-116",
+        "source_line": 2689,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-116** — [Brewing Method] — source parent/group: NEL DRIP; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-117",
+        "source_line": 2690,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-117** — [Time] — source parent/group: NEL DRIP; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-118",
+        "source_line": 2691,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-118** — [️ Grind Size] — source parent/group: NEL DRIP; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-120",
+        "source_line": 2692,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-120** — [Common Beans] — source parent/group: NEL DRIP; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-121",
+        "source_line": 2693,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-121** — [Tools Required] — source parent/group: NEL DRIP; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-122",
+        "source_line": 2694,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-122** — [2. Names / Introduction] — source parent/group: Career / interview content; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-1",
+        "source_line": 2695,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-1** — [The Most Trusted Barista Book Best seller of the year] — source parent/group: Unparented promotional item; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-4",
+        "source_line": 2696,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-4** — [Advantages:] — source parent/group: Selective Hand Picking; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-5",
+        "source_line": 2697,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-5** — [Disadvantages:] — source parent/group: Selective Hand Picking; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-6",
+        "source_line": 2698,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-6** — [Advantages:] — source parent/group: Strip Picking by Hand; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "OTHER-7",
+        "source_line": 2699,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **OTHER-7** — [Disadvantages:] — source parent/group: Strip Picking by Hand; disposition undecided; no merge, cut or reparenting applied"
+      },
+      {
+        "id": "RECORD-123",
+        "source_line": 2700,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **RECORD-123** — exact source title, parent, DOCX body index and source boundary not yet verified; no title invented"
+      },
+      {
+        "id": "RECORD-124",
+        "source_line": 2701,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **RECORD-124** — exact source title, parent, DOCX body index and source boundary not yet verified; no title invented"
+      },
+      {
+        "id": "RECORD-125",
+        "source_line": 2702,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **RECORD-125** — exact source title, parent, DOCX body index and source boundary not yet verified; no title invented"
+      },
+      {
+        "id": "RECORD-126",
+        "source_line": 2703,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **RECORD-126** — exact source title, parent, DOCX body index and source boundary not yet verified; no title invented"
+      },
+      {
+        "id": "CTX-1",
+        "source_line": 2704,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CTX-1** — fragment `ar`; candidate `tart` is unapproved; verify original DOCX context before correction"
+      },
+      {
+        "id": "CTX-2",
+        "source_line": 2705,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CTX-2** — fragment `Ar`; candidate `tart` is unapproved; verify original DOCX context before correction"
+      },
+      {
+        "id": "CTX-3",
+        "source_line": 2706,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CTX-3** — fragment `ar`; candidate `tart` is unapproved; verify original DOCX context before correction"
+      },
+      {
+        "id": "CTX-4",
+        "source_line": 2707,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CTX-4** — fragment `Ar`; candidate `tart` is unapproved; verify original DOCX context before correction"
+      },
+      {
+        "id": "CTX-5",
+        "source_line": 2708,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CTX-5** — fragment `adap`; candidate `adapt` is unapproved; verify original DOCX context before correction"
+      },
+      {
+        "id": "CTX-6",
+        "source_line": 2709,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CTX-6** — fragment `plan`; candidate `plant` is unapproved; verify original DOCX context before correction"
+      },
+      {
+        "id": "CTX-7",
+        "source_line": 2710,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CTX-7** — fragment `s how`; candidate `show` is unapproved; verify original DOCX context before correction"
+      },
+      {
+        "id": "CTX-8",
+        "source_line": 2711,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CTX-8** — fragment `ea`; candidate `eat` is unapproved; verify original DOCX context before correction"
+      },
+      {
+        "id": "CTX-9",
+        "source_line": 2712,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CTX-9** — fragment `ea`; candidate `eat` is unapproved; verify original DOCX context before correction"
+      },
+      {
+        "id": "CTX-10",
+        "source_line": 2713,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CTX-10** — fragment `Tha`; candidate `that` is unapproved; verify original DOCX context before correction"
+      },
+      {
+        "id": "CTX-11",
+        "source_line": 2714,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CTX-11** — fragment `ar`; candidate `tart` is unapproved; verify original DOCX context before correction"
+      },
+      {
+        "id": "CTX-12",
+        "source_line": 2715,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CTX-12** — fragment `Ar`; candidate `tart` is unapproved; verify original DOCX context before correction"
+      },
+      {
+        "id": "CTX-13",
+        "source_line": 2716,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CTX-13** — fragment `g o`; candidate `go` is unapproved; verify original DOCX context before correction"
+      },
+      {
+        "id": "CTX-14",
+        "source_line": 2717,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CTX-14** — fragment `g o`; candidate `go` is unapproved; verify original DOCX context before correction"
+      },
+      {
+        "id": "CTX-15",
+        "source_line": 2718,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CTX-15** — fragment `C o`; candidate `co` is unapproved; verify original DOCX context before correction"
+      },
+      {
+        "id": "CTX-16",
+        "source_line": 2719,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CTX-16** — fragment `C o`; candidate `co` is unapproved; verify original DOCX context before correction"
+      },
+      {
+        "id": "CTX-17",
+        "source_line": 2720,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CTX-17** — fragment `ar`; candidate `tart` is unapproved; verify original DOCX context before correction"
+      },
+      {
+        "id": "CTX-18",
+        "source_line": 2721,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CTX-18** — fragment `Ar`; candidate `tart` is unapproved; verify original DOCX context before correction"
+      },
+      {
+        "id": "CTX-19",
+        "source_line": 2722,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CTX-19** — fragment `op`; candidate `top` is unapproved; verify original DOCX context before correction"
+      },
+      {
+        "id": "CTX-20",
+        "source_line": 2723,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CTX-20** — fragment `Roas`; candidate `roast` is unapproved; verify original DOCX context before correction"
+      },
+      {
+        "id": "CTX-21",
+        "source_line": 2724,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CTX-21** — fragment `roas`; candidate `roast` is unapproved; verify original DOCX context before correction"
+      },
+      {
+        "id": "CTX-22",
+        "source_line": 2725,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CTX-22** — fragment `Roas`; candidate `roast` is unapproved; verify original DOCX context before correction"
+      },
+      {
+        "id": "CTX-23",
+        "source_line": 2726,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CTX-23** — fragment `ar`; candidate `tart` is unapproved; verify original DOCX context before correction"
+      },
+      {
+        "id": "CTX-24",
+        "source_line": 2727,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CTX-24** — fragment `Ar`; candidate `tart` is unapproved; verify original DOCX context before correction"
+      },
+      {
+        "id": "CTX-25",
+        "source_line": 2728,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CTX-25** — fragment `ar`; candidate `tart` is unapproved; verify original DOCX context before correction"
+      },
+      {
+        "id": "CTX-26",
+        "source_line": 2729,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CTX-26** — fragment `Ar`; candidate `tart` is unapproved; verify original DOCX context before correction"
+      },
+      {
+        "id": "CTX-27",
+        "source_line": 2730,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CTX-27** — fragment `ea`; candidate `tea` is unapproved; verify original DOCX context before correction"
+      },
+      {
+        "id": "CTX-28",
+        "source_line": 2731,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CTX-28** — fragment `ar`; candidate `tart` is unapproved; verify original DOCX context before correction"
+      },
+      {
+        "id": "CTX-29",
+        "source_line": 2732,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CTX-29** — fragment `Ar`; candidate `tart` is unapproved; verify original DOCX context before correction"
+      },
+      {
+        "id": "CTX-30",
+        "source_line": 2733,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CTX-30** — fragment `ar`; candidate `tart` is unapproved; verify original DOCX context before correction"
+      },
+      {
+        "id": "CTX-31",
+        "source_line": 2734,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CTX-31** — fragment `Ar`; candidate `tart` is unapproved; verify original DOCX context before correction"
+      },
+      {
+        "id": "CTX-32",
+        "source_line": 2735,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CTX-32** — fragment `S ability`; candidate `stability` is unapproved; verify original DOCX context before correction"
+      },
+      {
+        "id": "CTX-33",
+        "source_line": 2736,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CTX-33** — fragment `C o`; candidate `co` is unapproved; verify original DOCX context before correction"
+      },
+      {
+        "id": "CTX-34",
+        "source_line": 2737,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CTX-34** — fragment `C o`; candidate `co` is unapproved; verify original DOCX context before correction"
+      },
+      {
+        "id": "CTX-35",
+        "source_line": 2738,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CTX-35** — fragment `C o`; candidate `co` is unapproved; verify original DOCX context before correction"
+      },
+      {
+        "id": "CTX-36",
+        "source_line": 2739,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CTX-36** — fragment `ar`; candidate `tart` is unapproved; verify original DOCX context before correction"
+      },
+      {
+        "id": "CTX-37",
+        "source_line": 2740,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CTX-37** — fragment `Ar`; candidate `tart` is unapproved; verify original DOCX context before correction"
+      },
+      {
+        "id": "CH28-1",
+        "source_line": 2741,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-1** — Steam / equipment / manufacturer; claim at v6 line 902: A Head Barista preserves control when the product, equipment, operator or service conditions change.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-2",
+        "source_line": 2742,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-2** — Product / operational control; claim at v6 line 906: Milk and milk-style beverages are dynamic food systems.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-3",
+        "source_line": 2743,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-3** — Thermal behaviour; claim at v6 line 906: During texturing, the product is exposed to heat, steam, air and movement.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-4",
+        "source_line": 2744,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-4** — Milk composition / foam science; claim at v6 line 906: Its response depends on composition, processing history, starting condition, equipment and the way the process is controlled.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-5",
+        "source_line": 2745,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-5** — Product / operational control; claim at v6 line 908: Know the product before interpreting its behaviour.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-6",
+        "source_line": 2746,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-6** — Milk composition / foam science; claim at v6 line 912: Proteins contribute importantly to the formation and stabilisation of milk foam.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-7",
+        "source_line": 2747,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-7** — Milk composition / foam science; claim at v6 line 912: At the air-liquid interface, suitable proteins can participate in structures that help bubbles persist rather than collapse immediately.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-8",
+        "source_line": 2748,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-8** — Milk composition / foam science; claim at v6 line 912: Protein concentration, protein type, fat and other compositional variables influence the system; no single composition value predicts café performance on its own.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-9",
+        "source_line": 2749,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-9** — Milk composition / foam science; claim at v6 line 914: Research on dairy systems supports the importance of protein content and protein-to-fat relationships while also demonstrating type-dependent variation.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-10",
+        "source_line": 2750,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-10** — Milk composition / foam science; claim at v6 line 914: The professional lesson is therefore to treat composition as evidence about likely behaviour, not as a universal recipe.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-11",
+        "source_line": 2751,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-11** — Milk composition / foam science; claim at v6 line 918: Fat interacts with the wider foam system.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-12",
+        "source_line": 2752,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-12** — Milk composition / foam science; claim at v6 line 918: It should not be treated as an isolated predictor of foam quality.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-13",
+        "source_line": 2753,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-13** — Milk composition / foam science; claim at v6 line 918: Protein concentration, fat, temperature, processing history and operating conditions can interact, so a Head Barista diagnoses the product that is actually being used rather than applying a single rule based on fat percentage.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-14",
+        "source_line": 2754,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-14** — Milk composition / foam science; claim at v6 line 922: Lactose contributes to the liquid phase but should not be presented as the primary structure-forming mechanism of milk foam.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-15",
+        "source_line": 2755,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-15** — Milk composition / foam science; claim at v6 line 922: Changes in dissolved solids, viscosity and surface properties may affect behaviour, yet their practical meaning depends on the full product system and operating conditions.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-16",
+        "source_line": 2756,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-16** — Thermal behaviour; claim at v6 line 926: Heating is not merely a process of making milk hot.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-17",
+        "source_line": 2757,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-17** — Thermal behaviour; claim at v6 line 926: Temperature changes the condition of the product while texturing is occurring.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-18",
+        "source_line": 2758,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-18** — Thermal behaviour; claim at v6 line 926: The significance of those changes depends on the material, its formulation and processing history, and the thermal conditions involved.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-19",
+        "source_line": 2759,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-19** — Thermal behaviour; claim at v6 line 926: Temperature therefore matters mechanically as well as sensorially, but this does not justify one universal steaming temperature for every product.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-20",
+        "source_line": 2760,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-20** — Milk composition / foam science; claim at v6 line 930: Plant-based beverages must not be treated as dairy milk with one ingredient substituted.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-21",
+        "source_line": 2761,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-21** — Milk composition / foam science; claim at v6 line 930: Commercial products may differ in protein system, lipid system, total solids, stabilisers, emulsifiers, mineral additions, processing and preparation instructions.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-22",
+        "source_line": 2762,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-22** — Milk composition / foam science; claim at v6 line 930: Products within the same broad category can therefore behave differently during foaming, heating and pouring.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-23",
+        "source_line": 2763,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-23** — Product / operational control; claim at v6 line 932: Product category identifies a family.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-24",
+        "source_line": 2764,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-24** — Product / operational control; claim at v6 line 932: It does not establish exactly how a particular formulation will behave.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-25",
+        "source_line": 2765,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-25** — Steam / equipment / manufacturer; claim at v6 line 936: Professional texturing begins before steam touches the product.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-26",
+        "source_line": 2766,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-26** — Steam / equipment / manufacturer; claim at v6 line 936: The first decision is whether the product, equipment and preparation pathway are ready to enter service.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-27",
+        "source_line": 2767,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-27** — Product / operational control; claim at v6 line 940: Before pouring, identify the actual product and verify the information required by the approved operating system.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-28",
+        "source_line": 2768,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-28** — Hygiene / allergen / food safety; claim at v6 line 940: This may include product type, formulation, container identity, relevant date information, manufacturer preparation instructions, storage status, opened-container controls and allergen information.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-29",
+        "source_line": 2769,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-29** — Product / operational control; claim at v6 line 942: Do not identify an uncertain product by appearance, colour, smell or memory alone.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-30",
+        "source_line": 2770,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-30** — Product / operational control; claim at v6 line 946: Inspect the container for conditions that could compromise product protection or identity.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-31",
+        "source_line": 2771,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-31** — Hygiene / allergen / food safety; claim at v6 line 946: Where integrity or storage history cannot be established and verification is required, pause and apply the approved disposition process.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-32",
+        "source_line": 2772,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-32** — Product / operational control; claim at v6 line 960: Confirmed failure against the governing criterion triggers DISCARD.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-33",
+        "source_line": 2773,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-33** — Thermal behaviour; claim at v6 line 964: Where temperature-controlled storage is required, use the approved measurement or records.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-34",
+        "source_line": 2774,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-34** — Product / operational control; claim at v6 line 964: Touch, condensation, refrigerator noise, apparent freshness and sensory impression are not substitutes for required evidence.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-35",
+        "source_line": 2775,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-35** — Hygiene / allergen / food safety; claim at v6 line 966: Before preparation, establish whether the selected product creates an allergen-control requirement within the applicable system.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-36",
+        "source_line": 2776,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-36** — Steam / equipment / manufacturer; claim at v6 line 966: Consider relevant contact pathways such as pitchers, steam-wand contact points, probes, cloths, product-contact surfaces, dispensing equipment and shared utensils.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-37",
+        "source_line": 2777,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-37** — Product / operational control; claim at v6 line 982: A previous RELEASE does not override new contradictory evidence.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-38",
+        "source_line": 2778,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-38** — Steam / equipment / manufacturer; claim at v6 line 986: Milk texturing depends on the interaction between steam delivery, air incorporation and liquid movement.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-39",
+        "source_line": 2779,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-39** — Steam / equipment / manufacturer; claim at v6 line 986: Steam injection transfers energy to the product; it must not be treated as the sole cause of expansion.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-40",
+        "source_line": 2780,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-40** — Milk composition / foam science; claim at v6 line 986: Air incorporation introduces gas, while liquid movement and the developing foam influence volume, foam structure and flow behaviour.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-41",
+        "source_line": 2781,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-41** — Product / operational control; claim at v6 line 988: The operator manages the combined system rather than treating each variable as an isolated control.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-42",
+        "source_line": 2782,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-42** — Product / operational control; claim at v6 line 992: Evidence of air incorporation may include changing volume, surface behaviour, visible bubbles and changes in sound.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-43",
+        "source_line": 2783,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-43** — Product / operational control; claim at v6 line 992: None proves, by itself, that the finished texture is correct.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-44",
+        "source_line": 2784,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-44** — Product / operational control; claim at v6 line 992: Visible bubbles and sound provide diagnostic evidence, not automatic fault codes.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-45",
+        "source_line": 2785,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-45** — Product / operational control; claim at v6 line 994: The operational question is whether incorporation is producing the structure required by the beverage specification.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-46",
+        "source_line": 2786,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-46** — Milk composition / foam science; claim at v6 line 998: Circulation describes movement of the liquid and developing foam.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-47",
+        "source_line": 2787,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-47** — Product / operational control; claim at v6 line 998: In this chapter, integration means the development of a sufficiently uniform distribution of incorporated air through the product for the required beverage application.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-48",
+        "source_line": 2788,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-48** — Product / operational control; claim at v6 line 1000: The absence of one familiar vortex or surface pattern does not automatically prove failure.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-49",
+        "source_line": 2789,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-49** — Steam / equipment / manufacturer; claim at v6 line 1000: Equipment design, pitcher geometry, steam delivery, product condition and technique all influence what can be observed.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-50",
+        "source_line": 2790,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-50** — Steam / equipment / manufacturer; claim at v6 line 1002: The objective is controlled distribution, not reproduction of one visual pattern on every machine.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-51",
+        "source_line": 2791,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-51** — Product / operational control; claim at v6 line 1014: What additional evidence distinguishes those explanations?; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-52",
+        "source_line": 2792,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-52** — Product / operational control; claim at v6 line 1018: Where evidence justifies adjustment, change the variable most closely connected to the suspected cause where operating conditions permit, then verify the result.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-53",
+        "source_line": 2793,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-53** — Steam / equipment / manufacturer; claim at v6 line 1022: A working method may therefore require adaptation to approved equipment.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-54",
+        "source_line": 2794,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-54** — Product / operational control; claim at v6 line 1022: A production standard should not depend on an unexplained personal movement that other trained operators cannot reproduce or understand.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-55",
+        "source_line": 2795,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-55** — Steam / equipment / manufacturer; claim at v6 line 1022: Operators should not repeatedly distort technique to compensate for abnormal equipment behaviour.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-56",
+        "source_line": 2796,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-56** — Product / operational control; claim at v6 line 1024: It is a controlled process and a verifiable outcome.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-57",
+        "source_line": 2797,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-57** — Thermal behaviour; claim at v6 line 1028: Temperature is both a physical condition of the product and an operational decision variable.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-58",
+        "source_line": 2798,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-58** — Product / operational control; claim at v6 line 1050: Where the governing specification requires instrumental measurement, touch, sound, elapsed time and appearance are supplementary observations, not substitutes for that measurement.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-59",
+        "source_line": 2799,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-59** — Steam / equipment / manufacturer; claim at v6 line 1064: The steam-termination point is the point at which steam delivery stops.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-60",
+        "source_line": 2800,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-60** — Product / operational control; claim at v6 line 1064: The verified final condition is the condition established by the applicable assessment procedure.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-61",
+        "source_line": 2801,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-61** — Product / operational control; claim at v6 line 1064: The approved method must define which measurement governs, when it is taken, how it is interpreted and what acceptance criterion applies.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-62",
+        "source_line": 2802,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-62** — Thermal behaviour; claim at v6 line 1068: Do not reduce termination to a universal temperature.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-63",
+        "source_line": 2803,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-63** — Thermal behaviour; claim at v6 line 1068: Termination is a controlled decision involving the relevant combination of product condition, required specification, available temperature evidence, texture development, equipment behaviour and applicable operating controls.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-64",
+        "source_line": 2804,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-64** — Thermal behaviour; claim at v6 line 1070: Meeting a temperature criterion does not automatically prove correct texture.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-65",
+        "source_line": 2805,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-65** — Thermal behaviour; claim at v6 line 1070: Correct texture does not automatically prove that a required temperature control has been satisfied.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-66",
+        "source_line": 2806,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-66** — Thermal behaviour; claim at v6 line 1084: Do not improvise recovery simply because further heating or additional movement appears possible.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-67",
+        "source_line": 2807,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-67** — Product / operational control; claim at v6 line 1088: Pouring transfers textured product into the receiving beverage.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-68",
+        "source_line": 2808,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-68** — Product / operational control; claim at v6 line 1088: The finished result reflects a combined system involving textured product, beverage base, pitcher and vessel, and transfer technique.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-69",
+        "source_line": 2809,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-69** — Product / operational control; claim at v6 line 1090: A pouring result is evidence about the combined state of the textured product, beverage base and transfer technique.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-70",
+        "source_line": 2810,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-70** — Product / operational control; claim at v6 line 1090: It is not automatically evidence of a milk-texturing fault.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-71",
+        "source_line": 2811,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-71** — Product / operational control; claim at v6 line 1094: Assess the product before transfer.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-72",
+        "source_line": 2812,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-72** — Product / operational control; claim at v6 line 1094: If a defect is already present, retain that evidence when interpreting the finished beverage.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-73",
+        "source_line": 2813,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-73** — Steam / equipment / manufacturer; claim at v6 line 1094: During transfer, observe flow behaviour, visible separation, bubble distribution, uniformity and interaction with the receiving beverage.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-74",
+        "source_line": 2814,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-74** — Product / operational control; claim at v6 line 1096: A failed decorative pattern does not automatically establish defective texture.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-75",
+        "source_line": 2815,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-75** — Thermal behaviour; claim at v6 line 1096: Attractive presentation likewise does not prove that all applicable texture, temperature or product requirements have been met.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-76",
+        "source_line": 2816,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-76** — Product / operational control; claim at v6 line 1102: If texture appeared acceptable before transfer but behaves unexpectedly during pouring, investigate transfer and beverage-base conditions before concluding that texturing failed.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-77",
+        "source_line": 2817,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-77** — Product / operational control; claim at v6 line 1102: This does not prove that the milk was correct.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-78",
+        "source_line": 2818,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-78** — Product / operational control; claim at v6 line 1102: It means the available evidence does not yet justify assigning the fault exclusively to texturing.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-79",
+        "source_line": 2819,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-79** — Product / operational control; claim at v6 line 1106: Where service conditions permit, avoid changing texturing, pouring and beverage-base preparation simultaneously.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-80",
+        "source_line": 2820,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-80** — Product / operational control; claim at v6 line 1106: One successful pour is evidence of success in that instance; repeatability is required before an intervention becomes a working standard.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-81",
+        "source_line": 2821,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-81** — Product / operational control; claim at v6 line 1110: Products intended for the same beverage application may behave differently.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-82",
+        "source_line": 2822,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-82** — Milk composition / foam science; claim at v6 line 1110: Commercial dairy and plant-based formulations can differ in composition and processing, and those differences may affect foaming, heating and pouring behaviour.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-83",
+        "source_line": 2823,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-83** — Product / operational control; claim at v6 line 1136: These variables do not carry equal significance in every formulation.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-84",
+        "source_line": 2824,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-84** — Product / operational control; claim at v6 line 1140: A useful comparison asks one defined question and controls the conditions that materially affect that question wherever practicable.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-85",
+        "source_line": 2825,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-85** — Steam / equipment / manufacturer; claim at v6 line 1160: If it was established for one formulation, machine, beverage or operating condition, do not silently extend it to every product sharing the category name.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-86",
+        "source_line": 2826,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-86** — Product / operational control; claim at v6 line 1162: It means the operating assumptions must be tested against the product actually being used.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-87",
+        "source_line": 2827,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-87** — Product / operational control; claim at v6 line 1166: Milk service becomes a control problem whenever products, tools, operators and beverages share a preparation environment.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-88",
+        "source_line": 2828,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-88** — Hygiene / allergen / food safety; claim at v6 line 1166: Risk includes visible residue, uncertain product identity, incomplete contact history, storage uncertainty, product switching, incomplete cleaning or separation controls, and ineffective handover.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-89",
+        "source_line": 2829,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-89** — Steam / equipment / manufacturer; claim at v6 line 1170: Relevant contact pathways may include pitchers, steam-wand contact points, cloths, probes, dispensing components, shared utensils, product-contact surfaces and hands handling products or equipment.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-90",
+        "source_line": 2830,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-90** — Hygiene / allergen / food safety; claim at v6 line 1186: Wiping, rinsing or visual inspection alone does not establish that an applicable allergen-control requirement has been satisfied unless that action forms part of the authorised effective procedure.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-91",
+        "source_line": 2831,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-91** — Steam / equipment / manufacturer; claim at v6 line 1190: Product identification, storage arrangement, tool location, workflow and handover should make the correct control easier to execute and verify.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-92",
+        "source_line": 2832,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-92** — Product / operational control; claim at v6 line 1192: A control that exists only in an operator’s memory is vulnerable to interruption, workload and shift change.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-93",
+        "source_line": 2833,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-93** — Product / operational control; claim at v6 line 1196: An allergy-related request is a control input, not merely a preference.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-94",
+        "source_line": 2834,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-94** — Hygiene / allergen / food safety; claim at v6 line 1196: Do not promise that a beverage is allergen-free, safe for allergies or guaranteed to involve zero cross-contact unless the applicable control system genuinely supports that assurance.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-95",
+        "source_line": 2835,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-95** — Product / operational control; claim at v6 line 1198: Where required information or preparation controls cannot be confirmed, pause and escalate through the approved procedure.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-96",
+        "source_line": 2836,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-96** — Product / operational control; claim at v6 line 1202: Handover must preserve relevant control information.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-97",
+        "source_line": 2837,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-97** — Product / operational control; claim at v6 line 1202: If a required control remains unresolved, its status must remain visible.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-98",
+        "source_line": 2838,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-98** — Steam / equipment / manufacturer; claim at v6 line 1202: A recurring handover failure is evidence that the workflow or communication system may need improvement.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-99",
+        "source_line": 2839,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-99** — Product / operational control; claim at v6 line 1208: Diagnosis is an interpretation of that evidence.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-100",
+        "source_line": 2840,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-100** — Product / operational control; claim at v6 line 1252: Once evidence narrows the likely cause, choose the most justified intervention.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-101",
+        "source_line": 2841,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-101** — Steam / equipment / manufacturer; claim at v6 line 1252: If uncertainty concerns food safety, allergen control, equipment safety or authorised release, the correct response may be to stop or HOLD rather than continue troubleshooting.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-102",
+        "source_line": 2842,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-102** — Product / operational control; claim at v6 line 1254: A better-looking next beverage is encouraging, but not sufficient by itself to establish that the cause has been understood.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-103",
+        "source_line": 2843,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-103** — Product / operational control; claim at v6 line 1254: Verify against the original deviation, relevant specification, required measurements, comparable conditions and repeatability.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-104",
+        "source_line": 2844,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-104** — Product / operational control; claim at v6 line 1258: When several products, orders and operators move through the same workspace, small ambiguities multiply.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-105",
+        "source_line": 2845,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-105** — Product / operational control; claim at v6 line 1258: It is to protect the controls that must remain reliable while allowing the team to adapt around them.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-106",
+        "source_line": 2846,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-106** — Product / operational control; claim at v6 line 1280: It requires preservation of the controls that determine an acceptable result.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-107",
+        "source_line": 2847,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-107** — Product / operational control; claim at v6 line 1284: Responsibility may move; unresolved control state must not disappear when it does.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-108",
+        "source_line": 2848,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-108** — Product / operational control; claim at v6 line 1304: Durable service improvements often come from reducing repeated questions, duplicated movement, uncertain ownership, ambiguous product placement, unnecessary recovery work and late discovery of defects.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-109",
+        "source_line": 2849,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-109** — Steam / equipment / manufacturer; claim at v6 line 1304: The objective is controlled flow, not maximum speed at any cost.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-110",
+        "source_line": 2850,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-110** — Steam / equipment / manufacturer; claim at v6 line 1306: When the same failure recurs only under pressure, investigate the system as well as the individual action.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-111",
+        "source_line": 2851,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-111** — Product / operational control; claim at v6 line 1310: Poor coaching treats every unsuccessful pitcher as a motor-skill problem.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-112",
+        "source_line": 2852,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-112** — Product / operational control; claim at v6 line 1338: Can the learner recognise that the product behaved differently?; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-113",
+        "source_line": 2853,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-113** — Product / operational control; claim at v6 line 1352: Coaching should preserve required process controls without turning the instructor’s personal movement into an unsupported rule.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-114",
+        "source_line": 2854,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-114** — Product / operational control; claim at v6 line 1356: Chapter 28 competency should therefore assess a sequence of professional decisions rather than a single attractive finished beverage.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-115",
+        "source_line": 2855,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-115** — Product / operational control; claim at v6 line 1386: Milk texturing is often taught as a movement.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-116",
+        "source_line": 2856,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-116** — Thermal behaviour; claim at v6 line 1388: The Head Barista sees a wider system: product → evidence → equipment → technique → thermal condition → integration → service → verification → teaching.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-117",
+        "source_line": 2857,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-117** — Product / operational control; claim at v6 line 1390: The person holding the pitcher may change.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-118",
+        "source_line": 2858,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-118** — Product / operational control; claim at v6 line 1390: Professional control comes from knowing which principles remain stable and which requirements must be checked again because their authority or conditions changed.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-119",
+        "source_line": 2859,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-119** — Product / operational control; claim at v6 line 1392: Repeatability does not require every product to behave identically.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-120",
+        "source_line": 2860,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-120** — Product / operational control; claim at v6 line 1392: It requires sufficiently clear standards, observations and controls that meaningful variation can be recognised, interpreted and managed.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-121",
+        "source_line": 2861,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-121** — Product / operational control; claim at v6 line 1394: When texture changes, investigate before correcting.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-122",
+        "source_line": 2862,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-122** — Product / operational control; claim at v6 line 1394: When evidence conflicts, pause before releasing.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-123",
+        "source_line": 2863,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-123** — Product / operational control; claim at v6 line 1396: The barista learns to produce the beverage.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-124",
+        "source_line": 2864,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-124** — Product / operational control; claim at v6 line 1396: The Head Barista learns to preserve control when the product, person or conditions change.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-125",
+        "source_line": 2865,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-125** — Editorial scope / timelessness policy; claim at v6 line 1400: The reader-facing chapter deliberately avoids importing jurisdiction-specific numerical limits, house recipes, manufacturer-specific procedures and assessment thresholds into timeless prose.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-126",
+        "source_line": 2866,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-126** — Milk composition / foam science; claim at v6 line 1402: Key scientific support includes peer-reviewed work on dairy protein/fat relationships and foam behaviour.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-127",
+        "source_line": 2867,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-127** — Hygiene / allergen / food safety; claim at v6 line 1402: Local implementation at Nabuuma Barista Academy remains subject to applicable UAE and Sharjah requirements, Sharjah Food Safety Program controls, approved Academy procedures and relevant manufacturer instructions.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-128",
+        "source_line": 2868,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-128** — Thermal behaviour; claim at v6 line 1425: Avoid overheating milk; texture and sweetness perception change as temperature rises.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-129",
+        "source_line": 2869,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-129** — Thermal behaviour; claim at v6 line 1425: Temperature conversion: **°F = (°C × 9/5) + 32**.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-130",
+        "source_line": 2870,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-130** — Product / operational control; claim at v6 line 1445: **Percolation / pour-over:** V60, Kalita Wave, Chemex, Vietnamese Phin and Nel Drip.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-131",
+        "source_line": 2871,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-131** — Steam / equipment / manufacturer; claim at v6 line 1447: **Pressure / stovetop:** Moka Pot and Turkish Ibrik (Cezve).; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-132",
+        "source_line": 2872,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-132** — AeroPress attribution / author evidence; claim at v6 line 1454: The 2024 UAE AeroPress champion feature is attributed to **Sonam Sherpa**.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-133",
+        "source_line": 2873,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-133** — AeroPress attribution / author evidence; claim at v6 line 1454: Separately, the original source acknowledgement names **Barista Darj** in connection with a 2022 UAE AeroPress title.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-134",
+        "source_line": 2874,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-134** — Publisher source verification / AeroPress attribution; claim at v6 line 1456: **Publisher verification flag:** the source acknowledgement names “Barista Darj” in connection with a 2022 UAE AeroPress title.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-135",
+        "source_line": 2875,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-135** — Product / operational control; claim at v6 line 1460: **Percolation / Pour-Over:** V60; Kalita Wave; Chemex; Vietnamese Phin; Nel Drip.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-136",
+        "source_line": 2876,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-136** — Steam / equipment / manufacturer; claim at v6 line 1464: **Pressure & Stovetop:** Moka Pot; Turkish Ibrik (Cezve).; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-137",
+        "source_line": 2877,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-137** — Thermal behaviour; claim at v6 line 1468: The source extraction stores many method details under subordinate headings (for example, “What is…”, “Brewing Method”, “Ratio”, “Time”, “Grind Size” and “Temperature”).; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-138",
+        "source_line": 2878,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-138** — Product / operational control; claim at v6 line 1468: Those details are retained in the source register and in the Part V source-section sequence below; they have not been silently discarded.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-139",
+        "source_line": 2879,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-139** — Thermal behaviour; claim at v6 line 1473: The key is precision in extraction and proper espresso ratios, no he temperature of the final cup.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-140",
+        "source_line": 2880,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-140** — Product / operational control; claim at v6 line 1477: Smaller cups highlight aroma and crema, while larger cups allow for milk or ice-based beverages.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-141",
+        "source_line": 2881,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-141** — Milk composition / foam science; claim at v6 line 1481: Definition: A shot of espresso with a small “mark” of milk foam on top.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-142",
+        "source_line": 2882,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-142** — Steam / equipment / manufacturer; claim at v6 line 1490: Definition: Equal parts espresso and steamed milk for a balanced, smooth drink.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-143",
+        "source_line": 2883,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-143** — Milk composition / foam science; claim at v6 line 1508: Definition:Smooth, coffee-forward drink with fine micro foam, originally from Australia.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-144",
+        "source_line": 2884,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-144** — Product / operational control; claim at v6 line 1508: To Be Honest o craft an Amazing Cup of Flat White put in mind two things, one your flat white should have a higher coffee taste than milk, and he most important thing i should have a very think or slicky milk texture.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-145",
+        "source_line": 2885,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-145** — Thermal behaviour; claim at v6 line 1514: NB; I always recommend playing around with Ttemperatures between 55 °C – 65 °C, always avoid heating he Milk o higher temperatures because Milk also has its flavors that much well with he Coffee.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-146",
+        "source_line": 2886,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-146** — Milk composition / foam science; claim at v6 line 1518: Definition: Classic espresso drink with equal parts espresso(1/3), steamed milk(1/3), and foam(1/3).; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-147",
+        "source_line": 2887,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-147** — Milk composition / foam science; claim at v6 line 1528: Definition: Milk-dominant espresso drink with light foam—smooth and creamy.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-148",
+        "source_line": 2888,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-148** — Product / operational control; claim at v6 line 1550: I balances strong espresso with he sweetness of condensed milk.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-149",
+        "source_line": 2889,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-149** — Product / operational control; claim at v6 line 1569: Belief: A strong coffee served cold — just espresso poured over ice.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-150",
+        "source_line": 2890,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-150** — Product / operational control; claim at v6 line 1581: Belief: Creamy cold coffee — milk softens he espresso flavor.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-151",
+        "source_line": 2891,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-151** — Product / operational control; claim at v6 line 1588: Belief: Stronger than an iced late with less milk, more coffee flavor.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-152",
+        "source_line": 2892,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-152** — Product / operational control; claim at v6 line 1600: Belief: Cold milk \"marked\" with espresso — often layered and sweet .; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-153",
+        "source_line": 2893,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-153** — Product / operational control; claim at v6 line 1605: Coffee is more than just a beverage—i is an experience, a journey, and a personal craft .; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-154",
+        "source_line": 2894,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-154** — Thermal behaviour; claim at v6 line 1606: I can be brewed in many ways, using different equipment , temperatures, grind sizes, and techniques.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-155",
+        "source_line": 2895,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-155** — Product / operational control; claim at v6 line 1606: Different people, from seasoned trainers o beginners, may have unique approaches, and each approach can produce a cup with distinct flavors, aromas, and textures.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-156",
+        "source_line": 2896,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-156** — Product / operational control; claim at v6 line 1607: Some baristas prefer a slower pour, maintaining a steady spiral, while others might pour in bursts o emphasize different flavor notes.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-157",
+        "source_line": 2897,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-157** — Thermal behaviour; claim at v6 line 1607: The key is understanding he principles behind brewing—extraction, bloom, water temperature, grind size, and coffee- o-water ratio—and then experimenting o find what works best for you, your beans, and your taste preferences.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-158",
+        "source_line": 2898,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-158** — Thermal behaviour; claim at v6 line 1608: Others, especially those who have experimented deeply with fresh or delicate beans, may choose slightly lower temperatures o preserve aromatic complexity.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-159",
+        "source_line": 2899,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-159** — Brewing method / sensory description; claim at v6 line 1609: Each technique affects extraction and flavor differently, and trying both allows you o discover which produces he profile you prefer—bright and clean, or rich and full-bodied.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-160",
+        "source_line": 2900,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-160** — Thermal behaviour; claim at v6 line 1611: You can adjust water temperature slightly, observe bloom times, or alter pour patterns.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-161",
+        "source_line": 2901,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-161** — Steam / equipment / manufacturer; claim at v6 line 1612: These experiences have taught me that there is no single “best ” method— there is he method that suits your beans, your equipment , and your taste.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-162",
+        "source_line": 2902,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-162** — Thermal behaviour; claim at v6 line 1613: Each person may emphasize different aspects of brewing—some focus on temperature control, others on pour technique, and some on coffee freshness or grind consistency.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-163",
+        "source_line": 2903,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-163** — Thermal behaviour; claim at v6 line 1614: Take notes, adjust temperatures, experiment with grind sizes, try different pouring patterns, and notice how your taste evolves.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-164",
+        "source_line": 2904,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-164** — Steam / equipment / manufacturer; claim at v6 line 1621: Manual brewing is he process of preparing coffee using hand-operated equipment without relying on automated coffee machines.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-165",
+        "source_line": 2905,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-165** — Thermal behaviour; claim at v6 line 1621: I emphasizes control over variables such as grind size, water temperature, brew time, and coffee- o-water ratio, allowing baristas or enthusiasts o highlight he unique flavors and characteristics of each coffee bean.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-166",
+        "source_line": 2906,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-166** — Steam / equipment / manufacturer; claim at v6 line 1622: Unlike espresso machines or drip brewers, manual methods allow for deeper experimentation and personal style in brewing.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-167",
+        "source_line": 2907,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-167** — Steam / equipment / manufacturer; claim at v6 line 1622: Techniques range from pour-over and immersion o pressure-based and cold extraction methods.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-168",
+        "source_line": 2908,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-168** — Product / operational control; claim at v6 line 1629: The V60 is a manual pour-over coffee brewer developed by Hario, a renowned Japanese company.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-169",
+        "source_line": 2909,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-169** — Steam / equipment / manufacturer; claim at v6 line 1629: I ’s named after its distinctive V-shaped cone with a 60-degree angle,inside of the cone features spiral ridges, allowing air o escape for a smoother, more even extraction which allows for optimal water flow and balanced coffee extraction.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-170",
+        "source_line": 2910,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-170** — Thermal behaviour; claim at v6 line 1629: This brewer is available in various materials such as plastic, ceramic, glass, and metal, each offering its own characteristics in terms of heat retention and visual style.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-171",
+        "source_line": 2911,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-171** — Product / operational control; claim at v6 line 1634: This is a pour-over brewing method, meaning water is poured slowly over coffee grounds o extract flavor gradually through a filter.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-172",
+        "source_line": 2912,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-172** — Product / operational control; claim at v6 line 1644: Spiral Pour – Pour in a spiral motion from he center outward and back, promoting even saturation.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-173",
+        "source_line": 2913,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-173** — Product / operational control; claim at v6 line 1645: Pulse Pour – Pour in short bursts, allowing he coffee o bloom between pours.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-174",
+        "source_line": 2914,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-174** — Product / operational control; claim at v6 line 1646: Continuous Pour – A steady, constant pour for consistent extraction.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-175",
+        "source_line": 2915,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-175** — Product / operational control; claim at v6 line 1647: Experimenting with different pouring styles can help you find he cup profile you prefer.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-176",
+        "source_line": 2916,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-176** — Thermal behaviour; claim at v6 line 1663: However i recommend temperature low than even 84c, there is a debate between roasters and baristas , because most roasters use low temperature for New beans which is no on he side of Specialty baristas .; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-177",
+        "source_line": 2917,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-177** — Thermal behaviour; claim at v6 line 1664: Ttemperature Debate for V60 Brewing: The ideal brewing temperature is often a point of discussion between baristas and roasters.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-178",
+        "source_line": 2918,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-178** — Thermal behaviour; claim at v6 line 1664: Roasters usually recommend lower temperatures—even below 80 °C—for new beans o preserve delicate aromas and prevent over-extraction, producing a bright , clean cup. baristas, however, sometimes prefer using higher temperatures on new beans o quickly extract flavor and highlight body.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-179",
+        "source_line": 2919,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-179** — Thermal behaviour; claim at v6 line 1664: For older beans, both generally agree that higher temperatures are needed o unlock deeper notes and restore sweetness lost over time.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-180",
+        "source_line": 2920,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-180** — Thermal behaviour; claim at v6 line 1664: Understanding this balance and experimenting with temperatures allows you o craft consistently flavorful and well-balanced brews.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-181",
+        "source_line": 2921,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-181** — Product / operational control; claim at v6 line 1665: Head barista Tip: When finishing a V60 pour-over, avoid leaving he filter sitting on top of your coffee.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-182",
+        "source_line": 2922,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-182** — Brewing method / sensory description; claim at v6 line 1665: Remove he filter promptly o ensure a clean, smooth, and flavorful brew.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-183",
+        "source_line": 2923,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-183** — Product / operational control; claim at v6 line 1686: The Chemex is a pour-over brewer invented in 1941 by Dr.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-184",
+        "source_line": 2924,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-184** — Brewing method / sensory description; claim at v6 line 1691: A pour-over method that emphasizes clarity and elegance, best suited for clean and sweet coffees.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-185",
+        "source_line": 2925,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-185** — Thermal behaviour; claim at v6 line 1706: Chemex Brewing and Ttemperature Guidelines: According o SCA standards, he ideal brewing temperature for Chemex is between 90 °C and 96 °C.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-186",
+        "source_line": 2926,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-186** — Thermal behaviour; claim at v6 line 1706: Always preheat your Chemex o prevent heat loss during extraction, ensuring consistent and balanced flavors.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-187",
+        "source_line": 2927,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-187** — Thermal behaviour; claim at v6 line 1707: Ttemperature, however, remains a topic of debate among coffee experts.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-188",
+        "source_line": 2928,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-188** — Thermal behaviour; claim at v6 line 1707: Some roasters and experienced baristas advocate slightly lower temperatures, especially when working with delicate or very fresh beans, o preserve nuanced aromas and avoid over-extraction.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-189",
+        "source_line": 2929,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-189** — Thermal behaviour; claim at v6 line 1707: Ultimately, he ideal temperature can vary depending on bean type, roast level, and individual preference.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-190",
+        "source_line": 2930,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-190** — Brewing method / sensory description; claim at v6 line 1731: Chemex coffee is light -bodied, clean, and elegant .; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-191",
+        "source_line": 2931,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-191** — Steam / equipment / manufacturer; claim at v6 line 1736: The AeroPress is a pressure-based manual brewing tool invented by American engineer Alan Adler in 2005.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-192",
+        "source_line": 2932,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-192** — Steam / equipment / manufacturer; claim at v6 line 1736: I consists of a cylindrical brewing chamber and a plunger that forces brewed coffee through a filter using air pressure.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-193",
+        "source_line": 2933,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-193** — Steam / equipment / manufacturer; claim at v6 line 1741: This is a full immersion with pressure brew method, combining aspects of espresso and filter brewing.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-194",
+        "source_line": 2934,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-194** — Brewing method / sensory description; claim at v6 line 1754: Aim a using two filter papers for a perfect tase and a smooth clean finish.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-195",
+        "source_line": 2935,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-195** — Brewing method / sensory description; claim at v6 line 1777: Each technique affects extraction and flavor— try both o discover which produces he cup profile you prefer, from bright and clean o rich and full-bodied.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-196",
+        "source_line": 2936,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-196** — Steam / equipment / manufacturer; claim at v6 line 1788: The Siphon, also known as a vacuum pot , is a traditional Japanese and European brewing method that uses vapor pressure and vacuum force o extract coffee.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-197",
+        "source_line": 2937,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-197** — Thermal behaviour; claim at v6 line 1788: Invented in the 1830 s in Germany, i later became popular in Japan for producing theatrical and aromatic coffee experiences.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-198",
+        "source_line": 2938,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-198** — Thermal behaviour; claim at v6 line 1793: Brewing is performed by heating water in the lower chamber, causing i o rise into the upper chamber where i mixes with coffee.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-199",
+        "source_line": 2939,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-199** — Thermal behaviour; claim at v6 line 1793: Once removed from heat , vacuum pressure pulls the brew back down.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-200",
+        "source_line": 2940,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-200** — Thermal behaviour; claim at v6 line 1808: Achieved by direct heating with an alcohol or halogen burner.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-201",
+        "source_line": 2941,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-201** — Brewing method / sensory description; claim at v6 line 1828: Yields aromatic, tea-like, and clean cups with high clarity and body.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-202",
+        "source_line": 2942,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-202** — Steam / equipment / manufacturer; claim at v6 line 1876: Invented in Italy by Alfonso Bialetti in 1933, the Moka Pot is as ove op coffee maker that uses steam pressure o force water through coffee grounds.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-203",
+        "source_line": 2943,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-203** — Steam / equipment / manufacturer; claim at v6 line 1881: Steam pressure builds in the lower chamber, pushing hot water through he coffee in the funnel basket and up into he top chamber.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-204",
+        "source_line": 2944,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-204** — Thermal behaviour; claim at v6 line 1911: Cold brew is a brewing method that involves steeping coarse-ground coffee in cold or room temperature water over an extended period (usually 12–24 hours).; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-205",
+        "source_line": 2945,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-205** — Thermal behaviour; claim at v6 line 1931: Cold or room temperature water is used throughout .; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-206",
+        "source_line": 2946,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-206** — Brewing method / sensory description; claim at v6 line 1988: Delivers a clean, crisp, and sweet cup with delicate floral and fruity notes.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-207",
+        "source_line": 2947,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-207** — Steam / equipment / manufacturer; claim at v6 line 1992: The Kalita Wave is a Japanese flat -bottomed pour-over brewer designed o reduce flow inconsistencies.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-208",
+        "source_line": 2948,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-208** — Product / operational control; claim at v6 line 1997: A pour-over method with a wave-shaped filter and flat bed that encourages even saturation and contact .; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-209",
+        "source_line": 2949,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-209** — Milk composition / foam science; claim at v6 line 2042: Extremely fine coffee is combined with cold water (and often sugar), then slowly heated o create a thick, foamy brew.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-210",
+        "source_line": 2950,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-210** — Product / operational control; claim at v6 line 2080: The Clever Dripper is a hybrid brewer combining immersion and pour-over methods.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-211",
+        "source_line": 2951,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-211** — Steam / equipment / manufacturer; claim at v6 line 2080: I uses a valve o control flow, allowing steeping before filtering.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-212",
+        "source_line": 2952,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-212** — Brewing method / sensory description; claim at v6 line 2120: Full and clean cup with clarity and body.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-213",
+        "source_line": 2953,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-213** — Product / operational control; claim at v6 line 2127: Often used with Robusta beans and sweetened condensed milk.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "CH28-214",
+        "source_line": 2954,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **CH28-214** — Product / operational control; claim at v6 line 2132: Ground coffee is tamped in the filter, hot water is poured in, and i drips slowly into a glass below.; attach claim-appropriate evidence or qualify and obtain author decision"
+      },
+      {
+        "id": "SVG-fig_2_1_seed_to_cup_flow.svg",
+        "source_line": 2955,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **SVG-fig_2_1_seed_to_cup_flow.svg** — reserved asset not approved for inclusion; technical accuracy, author claim confirmation, font licensing/fallback, glyph coverage, embedding, final-size proof, label collision/clipping, alt text, rights and visual acceptance remain open"
+      },
+      {
+        "id": "SVG-fig_3_1_brewing_control_map.svg",
+        "source_line": 2956,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **SVG-fig_3_1_brewing_control_map.svg** — reserved asset not approved for inclusion; technical accuracy, author claim confirmation, font licensing/fallback, glyph coverage, embedding, final-size proof, label collision/clipping, alt text, rights and visual acceptance remain open"
+      },
+      {
+        "id": "SVG-fig_4_1_espresso_extraction_anatomy.svg",
+        "source_line": 2957,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **SVG-fig_4_1_espresso_extraction_anatomy.svg** — reserved asset not approved for inclusion; technical accuracy, author claim confirmation, font licensing/fallback, glyph coverage, embedding, final-size proof, label collision/clipping, alt text, rights and visual acceptance remain open"
+      },
+      {
+        "id": "SVG-fig_5_1_milk_texturing_physics.svg",
+        "source_line": 2958,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **SVG-fig_5_1_milk_texturing_physics.svg** — reserved asset not approved for inclusion; technical accuracy, author claim confirmation, font licensing/fallback, glyph coverage, embedding, final-size proof, label collision/clipping, alt text, rights and visual acceptance remain open"
+      },
+      {
+        "id": "SVG-fig_5_2_13_method_extraction_matrix.svg",
+        "source_line": 2959,
+        "verbatim_register_line": "- [OPEN — AUTHOR/PUBLISHER INPUT REQUIRED] **SVG-fig_5_2_13_method_extraction_matrix.svg** — reserved asset not approved for inclusion; technical accuracy, author claim confirmation, font licensing/fallback, glyph coverage, embedding, final-size proof, label collision/clipping, alt text, rights and visual acceptance remain open"
+      }
+    ]
+  },
+  "remaining_verification": {
+    "open_queue_items": 345,
+    "chapter28_claims": 214,
+    "svg_items": [
+      "SVG-fig_2_1_seed_to_cup_flow.svg",
+      "SVG-fig_3_1_brewing_control_map.svg",
+      "SVG-fig_4_1_espresso_extraction_anatomy.svg",
+      "SVG-fig_5_1_milk_texturing_physics.svg",
+      "SVG-fig_5_2_13_method_extraction_matrix.svg"
+    ],
+    "aeropress_items": [
+      "AP-01",
+      "AP-02",
+      "AP-03",
+      "AP-05"
+    ],
+    "ax_items": [
+      "AX-02",
+      "AX-03",
+      "AX-04",
+      "AX-05",
+      "AX-06"
+    ],
+    "other_items": 76,
+    "records_123_126_remain_four_separate": true,
+    "tally_discrepancy": {
+      "historical": "80 categorized / 46 Other",
+      "current": "50 categorized / 76 Other",
+      "reconciled": false
+    },
+    "aeropress_attributions": {
+      "Barista Darj": "2022 acknowledgement; distinct",
+      "Sonam Sherpa": "2024 feature; distinct"
+    },
+    "AX_01": "Name-only spelling approval; no technical approval.",
+    "AX_02_to_AX_06": "No formulation, dose, concentration, units, water volume, temperature, sequence, ownership or credit inferred.",
+    "chapter28": "Food safety/allergen claims need authoritative support; regulatory statements need jurisdiction/date qualification.",
+    "human_review_residuals": "37 fragments remain unresolved; table exclusion is not correction.",
+    "svg_assets": "Five reserved assets; final technical, rights, font, visual, accessibility and placement acceptance outstanding.",
+    "placeholders": [
+      "[Student Name]",
+      "[Previous Café/Restaurant ]",
+      "[Current /Last Café]",
+      "[Certification Name, e.g., barista Training Program]"
+    ],
+    "inline_author_confirmation_warning_retained": true,
+    "timelessness": "Review standard only; no global rewrite performed."
+  },
+  "controls": {
+    "source_backup_read_only": true,
+    "publish_ready_read_only": true,
+    "v5_v6_v7_manifest_immutable": true,
+    "svg_sources_and_cache_immutable": true,
+    "no_git_or_public_distribution": true
+  },
+  "tool_availability": {
+    "pandoc": null,
+    "libreoffice": null,
+    "soffice": null,
+    "epubcheck": null,
+    "python3": "/data/data/com.termux/files/usr/bin/python3",
+    "xmllint": null,
+    "rsvg-convert": "/data/data/com.termux/files/usr/bin/rsvg-convert",
+    "inkscape": null,
+    "wkhtmltopdf": null,
+    "zip": "/data/data/com.termux/files/usr/bin/zip",
+    "unzip": "/data/data/com.termux/files/usr/bin/unzip",
+    "java": "/data/data/com.termux/files/usr/bin/java",
+    "pdfinfo": null,
+    "pdftoppm": null,
+    "pdffonts": null
+  }
+}
