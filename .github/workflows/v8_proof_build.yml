@@ -41,7 +41,7 @@ jobs:
         run: |
           set -euo pipefail
           pandoc "$SOURCE_MD" --from=gfm --to=docx --output="$STAGING_DIR/Secrets_of_Head_Baristas_v8_proof.docx"
-          pandoc "$SOURCE_MD" --from=gfm --to=epub3 --output="$STAGING_DIR/Secrets_of_Head_Baristas_v8.epub"
+          pandoc "$SOURCE_MD" --from=gfm --to=epub3 --metadata="title=The Secrets of the Head Barista — Timeless Edition" --output="$STAGING_DIR/Secrets_of_Head_Baristas_v8.epub"
       - name: Build print PDF from the generated DOCX
         shell: bash
         run: |
