@@ -1,0 +1,296 @@
+name: React Native dependency experiment
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dependency-experiment:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Set up exact Node runtime
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.23.5
+
+      - name: Enforce exact runtime before dependency operations
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/comparison
+          {
+            echo "node=$(node --version)"
+            echo "npm=$(npm --version)"
+            echo "required_node=v22.23.5"
+            echo "required_npm=10.9.9"
+          } | tee evidence/runtime.txt
+          test "$(node --version)" = "v22.23.5"
+          test "$(npm --version)" = "10.9.9"
+
+      - name: Check out Candidate A from immutable base
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 51bf5bbf7321921038b2a3a3b17938b9041476ca
+          path: candidate-a
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Check out Candidate B from independent immutable base
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 51bf5bbf7321921038b2a3a3b17938b9041476ca
+          path: candidate-b
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Verify base and execute isolated dependency candidates
+        shell: bash
+        run: |
+          set -uo pipefail
+          BASE="51bf5bbf7321921038b2a3a3b17938b9041476ca"
+          ROOT="$GITHUB_WORKSPACE/evidence"
+          mkdir -p "$ROOT/candidate-a/logs" "$ROOT/candidate-b/logs" "$ROOT/comparison"
+          overall=0
+
+          record_status() {
+            printf '%s=%s\n' "$1" "$2" >> "$3/validation-results.txt"
+            if [ "$2" -ne 0 ]; then overall=1; fi
+          }
+
+          inventory() {
+            node - "$1" "$2" <<'NODE'
+          const fs = require('fs');
+          const lock = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+          const out = {};
+          for (const [path, meta] of Object.entries(lock.packages || {})) {
+            if (!path.startsWith('node_modules/')) continue;
+            const name = path.slice('node_modules/'.length);
+            if (
+              name === 'react-native' ||
+              name.startsWith('@react-native/') ||
+              name === 'metro' || name.startsWith('metro-') ||
+              name === 'flow-parser' || name === 'flow-estree'
+            ) {
+              out[name] = {
+                version: meta.version || null,
+                resolved: meta.resolved || null,
+                integrity: meta.integrity || null
+              };
+            }
+          }
+          fs.writeFileSync(process.argv[3], JSON.stringify(out, null, 2) + '\n');
+          NODE
+          }
+
+          metro_inventory() {
+            node - "$1" "$2" <<'NODE'
+          const fs = require('fs');
+          const lock = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+          const out = {};
+          for (const [path, meta] of Object.entries(lock.packages || {})) {
+            if (!path.startsWith('node_modules/')) continue;
+            const name = path.slice('node_modules/'.length);
+            if (name === 'metro' || name.startsWith('metro-') || name.startsWith('@react-native/metro')) {
+              out[name] = { version: meta.version || null, resolved: meta.resolved || null, integrity: meta.integrity || null };
+            }
+          }
+          fs.writeFileSync(process.argv[3], JSON.stringify(out, null, 2) + '\n');
+          NODE
+          }
+
+          lock_counts() {
+            node - "$1" "$2" "$3" <<'NODE'
+          const fs = require('fs');
+          const before = JSON.parse(fs.readFileSync(process.argv[2], 'utf8')).packages || {};
+          const after = JSON.parse(fs.readFileSync(process.argv[3], 'utf8')).packages || {};
+          const a = new Set(Object.keys(before)), b = new Set(Object.keys(after));
+          const added = [...b].filter(x => !a.has(x));
+          const removed = [...a].filter(x => !b.has(x));
+          const changed = [...a].filter(x => b.has(x) && JSON.stringify(before[x]) !== JSON.stringify(after[x]));
+          fs.writeFileSync(process.argv[4], JSON.stringify({
+            before_entries: a.size, after_entries: b.size,
+            added_count: added.length, removed_count: removed.length,
+            changed_count: changed.length, added, removed, changed
+          }, null, 2) + '\n');
+          NODE
+          }
+
+          prepare_candidate() {
+            name="$1"
+            work="$GITHUB_WORKSPACE/$name"
+            out="$ROOT/$name"
+            actual="$(git -C "$work" rev-parse HEAD 2>&1)"
+            printf 'expected=%s\nactual=%s\n' "$BASE" "$actual" > "$out/base-identity.txt"
+            if [ "$actual" != "$BASE" ]; then
+              echo "base_identity=1" >> "$out/validation-results.txt"
+              overall=1
+              return 1
+            fi
+            cp "$work/package.json" "$out/package.json.before"
+            cp "$work/package-lock.json" "$out/package-lock.json.before"
+            sha256sum "$out/package.json.before" "$out/package-lock.json.before" > "$out/initial-sha256.txt"
+            inventory "$work/package-lock.json" "$out/dependency-inventory.before.json"
+            metro_inventory "$work/package-lock.json" "$out/metro-family.before.json"
+          }
+
+          run_candidate_checks() {
+            name="$1"
+            work="$GITHUB_WORKSPACE/$name"
+            out="$ROOT/$name"
+            cd "$work"
+
+            sha256sum package-lock.json > "$out/lockfile-before-validation-ci.sha256"
+            npm ci > "$out/logs/validation-npm-ci.log" 2>&1
+            ci_rc=$?
+            record_status "validation_npm_ci" "$ci_rc" "$out"
+            # npm ci must not rewrite the lockfile.
+            sha256sum package-lock.json > "$out/lockfile-after-validation-ci.sha256"
+            cmp -s "$out/lockfile-before-validation-ci.sha256" "$out/lockfile-after-validation-ci.sha256"
+            hash_rc=$?
+            record_status "lockfile_unchanged_by_npm_ci" "$hash_rc" "$out"
+
+            npx expo install --check > "$out/logs/expo-install-check.log" 2>&1
+            record_status "expo_install_check" "$?" "$out"
+
+            npx expo-doctor@latest > "$out/logs/expo-doctor.log" 2>&1
+            record_status "expo_doctor_latest" "$?" "$out"
+
+            npm run verify:mobile-source > "$out/logs/verify-mobile-source.log" 2>&1
+            record_status "verify_mobile_source" "$?" "$out"
+
+            npx expo config --type prebuild --json > "$out/expo-config.json" 2> "$out/logs/expo-config.stderr.log"
+            record_status "expo_config_prebuild_json" "$?" "$out"
+
+            cp package.json "$out/package.json.after"
+            cp package-lock.json "$out/package-lock.json.after"
+            node - "$out/package.json.before" package.json <<'NODE'
+          const fs = require('fs');
+          const before = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
+          const after = JSON.parse(fs.readFileSync(process.argv[3], 'utf8'));
+          const expected = after.dependencies && after.dependencies['react-native'];
+          delete before.dependencies['react-native'];
+          delete after.dependencies['react-native'];
+          const same = JSON.stringify(before) === JSON.stringify(after);
+          process.exit(same && /^(~|\^)?0\.88\.2$/.test(expected || '') ? 0 : 1);
+          NODE
+            scope_rc=$?
+            record_status "only_react_native_direct_dependency_changed_to_0.88.2" "$scope_rc" "$out"
+            git diff -- package.json > "$out/package-json.diff"
+            git diff -- package-lock.json > "$out/package-lock.diff"
+            cat "$out/package-json.diff" "$out/package-lock.diff" > "$out/package-diff.patch"
+            git status --short > "$out/modified-paths.txt"
+            sha256sum "$out/package.json.after" "$out/package-lock.json.after" > "$out/result-sha256.txt"
+            inventory package-lock.json "$out/dependency-inventory.after.json"
+            metro_inventory package-lock.json "$out/metro-family.after.json"
+            lock_counts "$out/package-lock.json.before" package-lock.json "$out/lockfile-entry-changes.json"
+
+            if grep -qv '=0$' "$out/validation-results.txt"; then
+              printf 'candidate_result=FAILED\n' > "$out/candidate-result.txt"
+              overall=1
+            else
+              printf 'candidate_result=PASSED_ALL_REQUIRED_CHECKS\n' > "$out/candidate-result.txt"
+            fi
+          }
+
+          {
+            echo "expected_base=$BASE"
+            echo "candidate_a_path=candidate-a"
+            echo "candidate_b_path=candidate-b"
+            echo "candidate_a_command=npx expo install react-native@0.88.2"
+            echo "candidate_b_command=npm install --save-exact --package-lock-only --ignore-scripts --no-audit --no-fund react-native@0.88.2"
+          } > "$ROOT/base-identity.txt"
+
+          if ! prepare_candidate candidate-a; then
+            echo "Experiment aborted: Candidate A checkout did not match the immutable base." > "$ROOT/comparison/experiment-summary.txt"
+            find "$ROOT" -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > "$ROOT/SHA256SUMS"
+            exit 1
+          fi
+          cd "$GITHUB_WORKSPACE/candidate-a"
+          npm ci > "$ROOT/candidate-a/logs/bootstrap-npm-ci.log" 2>&1
+          bootstrap_a=$?
+          record_status "bootstrap_npm_ci" "$bootstrap_a" "$ROOT/candidate-a"
+          if [ "$bootstrap_a" -eq 0 ]; then
+            npx expo install react-native@0.88.2 > "$ROOT/candidate-a/logs/expo-install-react-native-0.88.2.log" 2>&1
+            correction_a=$?
+          else
+            correction_a=125
+            echo "Skipped because bootstrap npm ci failed." > "$ROOT/candidate-a/logs/expo-install-react-native-0.88.2.log"
+          fi
+          record_status "expo_supported_correction" "$correction_a" "$ROOT/candidate-a"
+          cp package.json "$ROOT/candidate-a/package.json.after-correction" 2>/dev/null || true
+          cp package-lock.json "$ROOT/candidate-a/package-lock.json.after-correction" 2>/dev/null || true
+          if [ -f "$ROOT/candidate-a/package-lock.json.after-correction" ]; then
+            sha256sum "$ROOT/candidate-a/package.json.after-correction" "$ROOT/candidate-a/package-lock.json.after-correction" > "$ROOT/candidate-a/correction-sha256.txt"
+            metro_inventory "$ROOT/candidate-a/package-lock.json.after-correction" "$ROOT/candidate-a/metro-family.after-correction.json"
+            inventory "$ROOT/candidate-a/package-lock.json.after-correction" "$ROOT/candidate-a/dependency-inventory.after-correction.json"
+            direct_a="$(node -p "require('./package.json').dependencies['react-native']" 2>/dev/null || true)"
+            if [ "$correction_a" -eq 0 ] && [ "$direct_a" = "0.88.2" ] && cmp -s "$ROOT/candidate-a/metro-family.before.json" "$ROOT/candidate-a/metro-family.after-correction.json"; then
+              echo "candidate_b_decision=SKIP: Candidate A preserves the baseline Metro-family resolution." > "$ROOT/comparison/candidate-b-decision.txt"
+              skip_b=1
+            else
+              echo "candidate_b_decision=RUN: Candidate A changed the baseline Metro-family resolution." > "$ROOT/comparison/candidate-b-decision.txt"
+              skip_b=0
+            fi
+          else
+            echo "candidate_b_decision=RUN: Candidate A did not produce a lockfile; independent fallback candidate required." > "$ROOT/comparison/candidate-b-decision.txt"
+            skip_b=0
+          fi
+
+          if [ "$correction_a" -eq 0 ]; then
+            run_candidate_checks candidate-a
+          else
+            echo "candidate_result=FAILED_BEFORE_VALIDATION" > "$ROOT/candidate-a/candidate-result.txt"
+            overall=1
+          fi
+
+          if ! prepare_candidate candidate-b; then
+            echo "Experiment aborted: Candidate B checkout did not match the immutable base." > "$ROOT/comparison/experiment-summary.txt"
+            find "$ROOT" -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > "$ROOT/SHA256SUMS"
+            exit 1
+          fi
+          if [ "$skip_b" -eq 1 ]; then
+            echo "candidate_b_status=SKIPPED_BY_EXPLICIT_METRO_PRESERVATION_CONDITION" > "$ROOT/candidate-b/candidate-result.txt"
+            cp candidate-b/package.json "$ROOT/candidate-b/package.json.after"
+            cp candidate-b/package-lock.json "$ROOT/candidate-b/package-lock.json.after"
+          else
+            cd "$GITHUB_WORKSPACE/candidate-b"
+            npm ci > "$ROOT/candidate-b/logs/bootstrap-npm-ci.log" 2>&1
+            bootstrap_b=$?
+            record_status "bootstrap_npm_ci" "$bootstrap_b" "$ROOT/candidate-b"
+            if [ "$bootstrap_b" -eq 0 ]; then
+              npm install --save-exact --package-lock-only --ignore-scripts --no-audit --no-fund react-native@0.88.2 > "$ROOT/candidate-b/logs/npm-targeted-correction.log" 2>&1
+              correction_b=$?
+            else
+              correction_b=125
+              echo "Skipped because bootstrap npm ci failed." > "$ROOT/candidate-b/logs/npm-targeted-correction.log"
+            fi
+            record_status "npm_targeted_correction" "$correction_b" "$ROOT/candidate-b"
+            if [ "$correction_b" -eq 0 ]; then
+              sha256sum package.json package-lock.json > "$ROOT/candidate-b/correction-sha256.txt"
+              run_candidate_checks candidate-b
+            else
+              echo "candidate_result=FAILED_BEFORE_VALIDATION" > "$ROOT/candidate-b/candidate-result.txt"
+              overall=1
+            fi
+          fi
+
+          {
+            echo "candidate_a=$(cat "$ROOT/candidate-a/candidate-result.txt" 2>/dev/null || echo NOT_COMPLETED)"
+            echo "candidate_b=$(cat "$ROOT/candidate-b/candidate-result.txt" 2>/dev/null || echo NOT_COMPLETED)"
+            echo "overall_exit_code=$overall"
+          } > "$ROOT/comparison/experiment-summary.txt"
+
+          find "$ROOT" -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > "$ROOT/SHA256SUMS"
+          exit "$overall"
+
+      - name: Upload diagnostic evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: react-native-dependency-experiment-evidence
+          path: evidence/
+          if-no-files-found: warn
+          retention-days: 7
