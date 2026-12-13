@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0",
+  "manifest_type": "Nabuuma Timeless Edition canonical publication candidate manifest",
+  "candidate_version": "v9",
+  "canonical_candidate": {
+    "path": "03_working_build/publication_candidate_v9.md",
+    "sha256": "c45c8b09576abd394ed3b90c3c04ce0325106672943b0613fd206234ac3d7ea2",
+    "byte_size": 114760,
+    "line_count": 2083,
+    "permissions_octal": "0o600"
+  },
+  "working_source": {
+    "path": "03_working_build/publication_candidate_v9_working.md",
+    "sha256": "c45c8b09576abd394ed3b90c3c04ce0325106672943b0613fd206234ac3d7ea2",
+    "byte_size": 114760,
+    "line_count": 2083,
+    "byte_identity_with_canonical": true
+  },
+  "identity_status": "BYTE-IDENTICAL",
+  "publication_metadata": {
+    "approved_title": "The Secrets of the Head Baristas",
+    "approved_subtitle": "Timeless Edition — Validated & Revised",
+    "approved_publication_language": "en-GB"
+  },
+  "content_validation": {
+    "markdown_parser": "PASS",
+    "table_count": 13,
+    "interview_question_count": 30,
+    "figure_mode": "figure-free",
+    "embedded_or_reader_facing_held_figure_count": 0,
+    "d1_03_status": "removed",
+    "unsupported_legal_notices": "removed",
+    "p1_reader_facing_manuscript_blockers": 0,
+    "pre_freeze_audit": {
+      "stage": "Stage 58A — Final owner wording decision and final pre-freeze P1 re-audit",
+      "result": "V9 PRE-FREEZE AUDIT PASSED — READY FOR CANONICAL FREEZE AUTHORISATION",
+      "scope": "read-only final P1 re-audit after the single owner-approved wording replacement",
+      "audit_file": "No separate Stage 58A audit file was created; result is recorded from the completed Stage 58A audit."
+    }
+  },
+  "historical_provenance": {
+    "stage_52d_exact_pre_edit_whitespace_provenance": "NOT RECOVERABLE — ACCEPTED LIMITATION",
+    "later_accepted_working_baseline": "The later accepted working baseline was structurally validated and subsequently used under controlled change management. This does not retroactively establish exact Stage 52D pre-edit byte provenance.",
+    "house_style_authority": {
+      "path": "02_audit_docs/Timeless_Edition_House_Style_v1.0.md",
+      "sha256": "92d811536bebb1c1111cb525f412db4987a07691ca2216b56fa9f44ff1df8975",
+      "verification": "VERIFIED_ON_DISK"
+    },
+    "persistent_ledgers": [
+      {
+        "path": "03_working_build/qa_tools/v9_paragraph_correction_ledger.json",
+        "sha256": "82134acb4e887f94a7b4de8967b0609a3110dddd3e84f0bf2a41e44cc336d821",
+        "verification": "VERIFIED_ON_DISK"
+      },
+      {
+        "path": "03_working_build/qa_tools/v9_phase1_correction_ledger.json",
+        "sha256": "989d8150be82fc5e7c7c980646c86ba49a5033d839b0f5b497d8f19db79b0d9e",
+        "verification": "VERIFIED_ON_DISK"
+      },
+      {
+        "path": "03_working_build/qa_tools/v9_prefreeze_p1_remediation_ledger.json",
+        "sha256": "13f1441e6f4034c92d720ece6dbd31cface41489eb6631a981a1e0f7a4cf5c11",
+        "verification": "VERIFIED_ON_DISK"
+      },
+      {
+        "path": "03_working_build/qa_tools/v9_stage53_final_p1_ledger.json",
+        "sha256": "b234a6042790e4b991307a76ee503e6b6c4c206e9749bfd84bdf28fb5ea43155",
+        "verification": "VERIFIED_ON_DISK"
+      },
+      {
+        "path": "03_working_build/qa_tools/v9_stage55_owner_decision_ledger.json",
+        "sha256": "5de4435b72c59cbe8f5daab52072d76b7dbcb19c37006afee5fd8bb8402c71c4",
+        "verification": "VERIFIED_ON_DISK"
+      },
+      {
+        "path": "03_working_build/qa_tools/v9_d51_11_technical_change_ledger.json",
+        "sha256": "aa15d5906f054ca34c4216b42f52ac1d64366a9ce8996d70c63a65501a560ef3",
+        "verification": "VERIFIED_ON_DISK"
+      }
+    ],
+    "v8_predecessor": {
+      "path": "03_working_build/publication_candidate_v8.md",
+      "sha256": "7b225944f82e67c84d2214950c5fd45837ae8911065e2d369decc195878012db",
+      "verification": "VERIFIED_ON_DISK"
+    },
+    "v8_manifest": {
+      "path": "03_working_build/publication_candidate_v8_manifest.json",
+      "sha256": "96b475ec57bd1f075b63e9a7b731185c7fc618f0d2cef8af60a9048374fc05e7",
+      "verification": "VERIFIED_ON_DISK"
+    },
+    "source_docx": {
+      "original_source_path": "/storage/emulated/0/Download/Secrets Of Head Barista (Andrew Mukasa)-1.docx",
+      "sha256": "123178b895ba58f6c8b495ca5cebfe423adfe17d203db255688789c4550404a0",
+      "original_download_path_currently_present": false,
+      "verified_protected_backup_path": "01_source_backup/Secrets Of Head Barista (Andrew Mukasa)-1.docx",
+      "verified_protected_backup_sha256": "123178b895ba58f6c8b495ca5cebfe423adfe17d203db255688789c4550404a0",
+      "verification_note": "The original download path is currently absent; the protected project backup is present and matches the recorded source DOCX SHA-256."
+    }
+  },
+  "release_gates": {
+    "p2": {
+      "status": "OPEN — ACCEPTED PROVENANCE LIMITATION",
+      "limitation": "Stage 52D exact pre-edit whitespace provenance: NOT RECOVERABLE — ACCEPTED LIMITATION"
+    },
+    "p3": {
+      "status": "OPEN — PROOF-STAGE VALIDATION REQUIRED",
+      "requirements": [
+        "DOCX visual/structural proof review",
+        "PDF visual/layout/fonts/print review",
+        "EPUBCheck",
+        "EPUB reader review",
+        "cross-format approved title verification",
+        "cross-format en-GB language verification",
+        "generated-output hash verification"
+      ],
+      "passed": false
+    },
+    "p4": {
+      "status": "OPEN — RIGHTS/PUBLICATION PERMISSION REQUIRED",
+      "copyright_ownership": "NOT ESTABLISHED",
+      "publication_permission": "NOT ESTABLISHED",
+      "rights_documentation": "REQUIRED BEFORE RELEASE",
+      "passed": false,
+      "note": "These are release-governance blockers, not manuscript-text defects. No owner or permission record is asserted."
+    },
+    "release_hold": "ACTIVE"
+  },
+  "freeze_status": "CANONICAL_CANDIDATE_FROZEN — RELEASE HOLD ACTIVE",
+  "created_from_verified_working_source": true
+}
