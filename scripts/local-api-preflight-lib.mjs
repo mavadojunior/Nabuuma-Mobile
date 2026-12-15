@@ -21,6 +21,7 @@ export function validatePublicConfig(env, app) {
   if (forbidden.length) throw new Error(`sensitive values must not use EXPO_PUBLIC_: ${forbidden.join(', ')}`);
 
   const domain = env.get('EXPO_PUBLIC_AUTH0_DOMAIN');
+  const clientId = env.get('EXPO_PUBLIC_AUTH0_CLIENT_ID');
   const audience = env.get('EXPO_PUBLIC_AUTH0_AUDIENCE');
   const apiBase = env.get('EXPO_PUBLIC_NABUUMA_API_BASE_URL');
   const auth0Plugin = app?.plugins?.find((entry) =>
@@ -30,6 +31,7 @@ export function validatePublicConfig(env, app) {
   if (!domain || domain !== auth0Plugin?.domain) {
     throw new Error('Auth0 domain is missing or differs from app.json plugin configuration');
   }
+  if (!clientId || !clientId.trim()) throw new Error('EXPO_PUBLIC_AUTH0_CLIENT_ID is missing');
   if (!audience) throw new Error('EXPO_PUBLIC_AUTH0_AUDIENCE is missing');
   let audienceUrl;
   try { audienceUrl = new URL(audience); } catch { throw new Error('Auth0 audience must be a valid HTTPS URL'); }
@@ -46,5 +48,5 @@ export function validatePublicConfig(env, app) {
       base.search || base.hash || (base.pathname !== '/' && base.pathname !== '')) {
     throw new Error('local API URL must be plain HTTP on loopback, without credentials, path, query or fragment');
   }
-  return { base, domain, audience };
+  return { base, domain, clientId, audience };
 }

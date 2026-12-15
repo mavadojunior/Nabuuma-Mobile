@@ -5,6 +5,7 @@ import { parseEnv, validatePublicConfig } from '../scripts/local-api-preflight-l
 const app = { plugins: [['react-native-auth0', { domain: 'tenant.example.auth0.com' }]] };
 const valid = () => new Map([
   ['EXPO_PUBLIC_AUTH0_DOMAIN', 'tenant.example.auth0.com'],
+  ['EXPO_PUBLIC_AUTH0_CLIENT_ID', 'synthetic-client-id'],
   ['EXPO_PUBLIC_AUTH0_AUDIENCE', 'https://api.nabuuma.com'],
   ['EXPO_PUBLIC_NABUUMA_API_BASE_URL', 'http://127.0.0.1:3000'],
 ]);
@@ -58,6 +59,7 @@ test('rejects remote, credentialed and path-bearing API URLs', () => {
 test('rejects missing Auth0 and API configuration', () => {
   for (const key of [
     'EXPO_PUBLIC_AUTH0_DOMAIN',
+    'EXPO_PUBLIC_AUTH0_CLIENT_ID',
     'EXPO_PUBLIC_AUTH0_AUDIENCE',
     'EXPO_PUBLIC_NABUUMA_API_BASE_URL',
   ]) {

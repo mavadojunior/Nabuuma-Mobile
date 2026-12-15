@@ -37,6 +37,36 @@ const progress = {
   progressPercent: 100,
   lastActivityAt: "2026-12-01T00:00:00.000Z",
 };
+const knowledgeUnit = {
+  contentId: "synthetic.espresso.basics",
+  contentVersion: 1,
+  title: "Synthetic espresso foundations",
+  summary: "Synthetic development content for Knowledge Reader V1.",
+  language: "en-GB",
+  taxonomy: ["synthetic", "coffee"],
+  learnerLevel: "FOUNDATION",
+  learningObjectives: ["Identify the main espresso variables."],
+  content: { schemaVersion: 1, blocks: [{ type: "heading", level: 2, text: "Extraction variables" }, { type: "paragraph", text: "This is synthetic test content, not extracted from V9." }] },
+  source: {
+    sourceId: "nabuuma.synthetic.knowledge-reader.v1",
+    sourceTitle: "Nabuuma Synthetic Knowledge Reader Fixture",
+    sourceEdition: "Development Fixture",
+    sourceVersion: "v1",
+    sourceSha256: "a".repeat(64),
+    language: "en-GB",
+    chapterPath: ["Synthetic learning", "Espresso"],
+    sectionAnchor: "synthetic.espresso.basics",
+    excerptSha256: "b".repeat(64),
+  },
+};
+const knowledgeSnapshot = {
+  snapshotId: "synthetic.knowledge.reader.v1",
+  sourceId: "nabuuma.synthetic.knowledge-reader.v1",
+  sourceSha256: "a".repeat(64),
+  manifestSha256: "c".repeat(64),
+  createdAt: "2026-12-13T00:00:00.000Z",
+  units: [knowledgeUnit],
+};
 const certificate = {
   id: "certificate-1",
   courseId: "course-1",
@@ -45,6 +75,8 @@ const certificate = {
   issuedAt: "2026-12-01T00:00:00.000Z",
 };
 const queue = [
+  { data: knowledgeSnapshot },
+  { data: [knowledgeUnit] },
   { data: [course] },
   { data: enrolment },
   { data: [lesson] },
@@ -61,6 +93,8 @@ try {
     return new Response(JSON.stringify(next), { status: 200 });
   };
 
+  assert.deepEqual(await client.getCurrentKnowledgeSnapshot(), knowledgeSnapshot);
+  assert.deepEqual(await client.searchKnowledge("espresso & milk"), [knowledgeUnit]);
   assert.deepEqual(await client.listPublishedCourses(), [course]);
   assert.deepEqual(await client.enrolInCourse("course-1"), enrolment);
   assert.deepEqual(await client.listLessons("course-1"), [lesson]);
@@ -74,22 +108,30 @@ try {
   assert.deepEqual(await client.completeCourse("course-1", "enrolment-1"), certificate);
   assert.deepEqual(await client.listCertificates(), [certificate]);
 
-  assert.equal(requests.length, 6);
-  assert.equal(requests[0].url, "https://api.example.test/api/v1/academy/courses");
-  assert.equal(requests[0].options.method, "GET");
-  assert.equal(requests[1].url, "https://api.example.test/api/v1/academy/courses/course-1/enrolments");
-  assert.equal(requests[1].options.method, "POST");
-  assert.equal(requests[2].url, "https://api.example.test/api/v1/academy/courses/course-1/lessons");
-  assert.equal(requests[3].url, "https://api.example.test/api/v1/academy/courses/course-1/enrolments/enrolment-1/lessons/lesson-1/progress");
-  assert.equal(requests[3].options.method, "PUT");
-  assert.deepEqual(JSON.parse(requests[3].options.body), { status: "COMPLETED", progressPercent: 100 });
-  assert.equal(requests[4].url, "https://api.example.test/api/v1/academy/courses/course-1/enrolments/enrolment-1/completion");
-  assert.equal(requests[4].options.method, "POST");
-  assert.equal(requests[5].url, "https://api.example.test/api/v1/academy/certificates");
+  assert.equal(requests.length, 8);
+  assert.equal(requests[0].url, "https://api.example.test/api/v1/knowledge/current");
+  assert.equal(requests[1].url, "https://api.example.test/api/v1/knowledge/search?q=espresso%20%26%20milk");
+  assert.equal(requests[2].url, "https://api.example.test/api/v1/academy/courses");
+  assert.equal(requests[2].options.method, "GET");
+  assert.equal(requests[3].url, "https://api.example.test/api/v1/academy/courses/course-1/enrolments");
+  assert.equal(requests[3].options.method, "POST");
+  assert.equal(requests[4].url, "https://api.example.test/api/v1/academy/courses/course-1/lessons");
+  assert.equal(requests[5].url, "https://api.example.test/api/v1/academy/courses/course-1/enrolments/enrolment-1/lessons/lesson-1/progress");
+  assert.equal(requests[5].options.method, "PUT");
+  assert.deepEqual(JSON.parse(requests[5].options.body), { status: "COMPLETED", progressPercent: 100 });
+  assert.equal(requests[6].url, "https://api.example.test/api/v1/academy/courses/course-1/enrolments/enrolment-1/completion");
+  assert.equal(requests[6].options.method, "POST");
+  assert.equal(requests[7].url, "https://api.example.test/api/v1/academy/certificates");
   for (const request of requests) {
     assert.equal(request.options.headers.Authorization, "Bearer synthetic-token");
     assert.equal(request.options.headers.Accept, "application/json");
   }
+
+  globalThis.fetch = async () => new Response(JSON.stringify({ data: null }), { status: 200 });
+  assert.equal(await client.getCurrentKnowledgeSnapshot(), null);
+  await assert.rejects(client.searchKnowledge("   "), /1 to 160 characters/);
+  globalThis.fetch = async () => new Response(JSON.stringify({ data: [{ ...knowledgeUnit, source: { ...knowledgeUnit.source, sourceSha256: 4 } }] }), { status: 200 });
+  await assert.rejects(client.searchKnowledge("espresso"), (error) => error.code === "INVALID_RESPONSE");
 
   await assert.rejects(
     new AcademyApiClient("https://api.example.test", async () => null).listPublishedCourses(),
@@ -132,6 +174,7 @@ try {
   assert.throws(() => new AcademyApiClient("file:///private", async () => "token"));
   assert.throws(() => new AcademyApiClient("http://api.example.test", async () => "token"), /HTTPS/);
   assert.doesNotThrow(() => new AcademyApiClient("http://127.0.0.1:8080", async () => "token"));
+  assert.doesNotThrow(() => new AcademyApiClient("http://[::1]:8080", async () => "token"));
   assert.throws(() => new AcademyApiClient("https://user:pass@api.example.test", async () => "token"), /credentials/);
   assert.throws(() => new AcademyApiClient("https://api.example.test/path", async () => "token"), /path/);
   assert.throws(() => new AcademyApiClient("https://api.example.test/?key=value", async () => "token"), /query/);
@@ -139,6 +182,7 @@ try {
 
   const app = await readFile(new URL("../App.tsx", import.meta.url), "utf8");
   for (const expected of [
+    "Open Knowledge",
     "Enrol / continue",
     "Mark lesson complete",
     "Complete course",
@@ -148,6 +192,10 @@ try {
     "completeCourse",
   ]) assert.ok(app.includes(expected), "learner journey includes " + expected);
   assert.ok(!app.includes("console.log(credentials.accessToken)"));
+  const reader = await readFile(new URL("../src/knowledge/KnowledgeReader.tsx", import.meta.url), "utf8");
+  for (const expected of ["Browse current publication", "Search results", "No published knowledge yet", "No results found", "Source provenance"]) {
+    assert.ok(reader.includes(expected), "Knowledge Reader includes " + expected);
+  }
   const envExample = await readFile(new URL("../.env.example", import.meta.url), "utf8");
   assert.ok(envExample.includes("EXPO_PUBLIC_NABUUMA_API_BASE_URL="));
   const expoConfig = JSON.parse(await readFile(new URL("../app.json", import.meta.url), "utf8"));
@@ -162,7 +210,7 @@ try {
     "EXPO_PUBLIC_NABUUMA_API_BASE_URL",
   ]) assert.ok(handoff.includes(name));
 
-  console.log("ACADEMY_LEARNER_JOURNEY=PASS assertions=59 skipped=0");
+  console.log("ACADEMY_LEARNER_JOURNEY=PASS assertions=68 skipped=0");
 } finally {
   globalThis.fetch = originalFetch;
   await rm(path, { force: true });

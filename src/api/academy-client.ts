@@ -16,6 +16,40 @@ export interface AcademyLessonContent {
   readonly blocks: readonly AcademyLessonContentBlock[];
 }
 
+export interface KnowledgeSourceProvenance {
+  readonly sourceId: string;
+  readonly sourceTitle: string;
+  readonly sourceEdition: string;
+  readonly sourceVersion: string;
+  readonly sourceSha256: string;
+  readonly language: string;
+  readonly chapterPath: readonly string[];
+  readonly sectionAnchor: string;
+  readonly excerptSha256: string;
+}
+
+export interface KnowledgeUnit {
+  readonly contentId: string;
+  readonly contentVersion: number;
+  readonly title: string;
+  readonly summary: string;
+  readonly language: string;
+  readonly taxonomy: readonly string[];
+  readonly learnerLevel: "FOUNDATION" | "INTERMEDIATE" | "ADVANCED";
+  readonly learningObjectives: readonly string[];
+  readonly content: AcademyLessonContent;
+  readonly source: KnowledgeSourceProvenance;
+}
+
+export interface KnowledgeSnapshot {
+  readonly snapshotId: string;
+  readonly sourceId: string;
+  readonly sourceSha256: string;
+  readonly manifestSha256: string;
+  readonly createdAt: string;
+  readonly units: readonly KnowledgeUnit[];
+}
+
 export interface AcademyLesson {
   readonly id: string;
   readonly courseId: string;
@@ -173,6 +207,70 @@ const parseLesson = (value: unknown): AcademyLesson => {
   };
 };
 
+const parseKnowledgeUnit = (value: unknown): KnowledgeUnit => {
+  const row = asRecord(value);
+  const source = asRecord(row.source);
+  const isStringArray = (candidate: unknown): candidate is string[] =>
+    Array.isArray(candidate) && candidate.every((item) => typeof item === "string" && item.trim().length > 0);
+  if (typeof row.contentId !== "string" || typeof row.contentVersion !== "number" ||
+      !Number.isInteger(row.contentVersion) || row.contentVersion < 1 ||
+      typeof row.title !== "string" || typeof row.summary !== "string" ||
+      typeof row.language !== "string" ||
+      !["FOUNDATION", "INTERMEDIATE", "ADVANCED"].includes(String(row.learnerLevel)) ||
+      !isStringArray(row.taxonomy) || row.taxonomy.length < 1 ||
+      !isStringArray(row.learningObjectives) || row.learningObjectives.length < 1 ||
+      typeof source.sourceId !== "string" || typeof source.sourceTitle !== "string" ||
+      typeof source.sourceEdition !== "string" || typeof source.sourceVersion !== "string" ||
+      typeof source.sourceSha256 !== "string" || !/^[a-f0-9]{64}$/.test(source.sourceSha256) ||
+      typeof source.language !== "string" ||
+      !isStringArray(source.chapterPath) || source.chapterPath.length < 1 ||
+      typeof source.sectionAnchor !== "string" ||
+      typeof source.excerptSha256 !== "string" || !/^[a-f0-9]{64}$/.test(source.excerptSha256)) {
+    throw new AcademyApiError("INVALID_RESPONSE", "Academy knowledge unit payload is invalid.");
+  }
+  return {
+    contentId: row.contentId,
+    contentVersion: row.contentVersion,
+    title: row.title,
+    summary: row.summary,
+    language: row.language,
+    taxonomy: row.taxonomy,
+    learnerLevel: row.learnerLevel as KnowledgeUnit["learnerLevel"],
+    learningObjectives: row.learningObjectives,
+    content: parseLessonContent(row.content),
+    source: {
+      sourceId: source.sourceId,
+      sourceTitle: source.sourceTitle,
+      sourceEdition: source.sourceEdition,
+      sourceVersion: source.sourceVersion,
+      sourceSha256: source.sourceSha256,
+      language: source.language,
+      chapterPath: source.chapterPath,
+      sectionAnchor: source.sectionAnchor,
+      excerptSha256: source.excerptSha256,
+    },
+  };
+};
+
+const parseKnowledgeSnapshot = (value: unknown): KnowledgeSnapshot | null => {
+  if (value === null) return null;
+  const row = asRecord(value);
+  if (typeof row.snapshotId !== "string" || typeof row.sourceId !== "string" ||
+      typeof row.sourceSha256 !== "string" || !/^[a-f0-9]{64}$/.test(row.sourceSha256) ||
+      typeof row.manifestSha256 !== "string" || !/^[a-f0-9]{64}$/.test(row.manifestSha256) ||
+      typeof row.createdAt !== "string" || !Array.isArray(row.units)) {
+    throw new AcademyApiError("INVALID_RESPONSE", "Academy knowledge snapshot payload is invalid.");
+  }
+  return {
+    snapshotId: row.snapshotId,
+    sourceId: row.sourceId,
+    sourceSha256: row.sourceSha256,
+    manifestSha256: row.manifestSha256,
+    createdAt: row.createdAt,
+    units: row.units.map(parseKnowledgeUnit),
+  };
+};
+
 const parseEnrolment = (value: unknown): AcademyEnrolment => {
   const row = asRecord(value);
   if (typeof row.id !== "string" || typeof row.courseId !== "string" ||
@@ -232,7 +330,7 @@ export class AcademyApiClient {
     } catch {
       throw new Error("Nabuuma API base URL must be an absolute HTTP(S) URL.");
     }
-    const isLoopback = ["localhost", "127.0.0.1", "::1"].includes(parsed.hostname);
+    const isLoopback = ["localhost", "127.0.0.1", "::1", "[::1]"].includes(parsed.hostname);
     if (parsed.protocol !== "https:" && !(parsed.protocol === "http:" && isLoopback)) {
       throw new Error("Nabuuma API base URL must use HTTPS outside loopback development.");
     }
@@ -281,6 +379,22 @@ export class AcademyApiClient {
     }
     if (!("data" in envelope)) throw new AcademyApiError("INVALID_RESPONSE", "Academy response shape is invalid.");
     return envelope.data;
+  }
+
+  async getCurrentKnowledgeSnapshot(): Promise<KnowledgeSnapshot | null> {
+    return parseKnowledgeSnapshot(await this.request("/api/v1/knowledge/current"));
+  }
+
+  async searchKnowledge(query: string): Promise<KnowledgeUnit[]> {
+    const term = query.trim();
+    if (!term || term.length > 160) {
+      throw new Error("Knowledge search must contain 1 to 160 characters.");
+    }
+    const data = await this.request("/api/v1/knowledge/search?q=" + encodeURIComponent(term));
+    if (!Array.isArray(data)) {
+      throw new AcademyApiError("INVALID_RESPONSE", "Academy knowledge search response is invalid.");
+    }
+    return data.map(parseKnowledgeUnit);
   }
 
   async listPublishedCourses(): Promise<AcademyCourse[]> {
