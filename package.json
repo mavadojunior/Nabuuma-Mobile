@@ -32,7 +32,13 @@
   "private": true,
   "overrides": {
     "@expo/fingerprint": {
-      "minimatch": "11.0.1"
-    }
+      "minimatch": "11.0.10"
+    },
+    "@expo/metro": {
+      "metro": {
+        "ws": "7.5.14"
+      }
+    },
+    "terser": "5.51.4"
   }
 }
