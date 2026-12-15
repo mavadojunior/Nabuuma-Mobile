@@ -1,9 +1,9 @@
 # Mobile Identity, Social Connections and CNG Audit
 
-**Audit date:** 2026-12-02  
-**Repository:** `mavadojunior/Nabuuma-Mobile`  
-**Branch:** `feat/mobile-android-ci`  
-**Audited commit:** `60814f6d4b8cc1933eab184b83310b2bec45299b`  
+**Audit date:** 2026-12-02
+**Repository:** `mavadojunior/Nabuuma-Mobile`
+**Branch:** `feat/mobile-android-ci`
+**Audited commit:** `60814f6d4b8cc1933eab184b83310b2bec45299b`
 **Scope:** Expo native generation, Auth0 mobile authentication, social identity-provider selection, LinkedIn integration boundaries, backend identity-resolution readiness.
 
 ## 1. Executive result
@@ -149,9 +149,9 @@ A successful Android debug build is not a production release. Production accepta
 
 ## 11. CNG implementation follow-up — 2026-12-04
 
-**Repository branch:** `feat/mobile-android-ci`  
-**Source commit at verification:** `60814f6d4b8cc1933eab184b83310b2bec45299b`  
-**Execution environment:** Android/ARM64 Termux; disposable temporary copy for native generation  
+**Repository branch:** `feat/mobile-android-ci`
+**Source commit at verification:** `60814f6d4b8cc1933eab184b83310b2bec45299b`
+**Execution environment:** Android/ARM64 Termux; disposable temporary copy for native generation
 **Evidence log:** `~/.config/nabuuma/cng-verification-20261203T200523Z/run.log`
 
 ### 11.1 Local verification results
@@ -184,9 +184,9 @@ Both platform projects were generated in a disposable copy. The existing `androi
 
 ### 11.3 Acceptance state and constraints
 
-**Local CNG generation, Expo Doctor, and source gate: PASS.**  
-**Native platform build pipeline: IMPLEMENTED; CI execution pending.**  
-**iOS native build: NOT VERIFIED until the new workflow completes successfully.**  
+**Local CNG generation, Expo Doctor, and source gate: PASS.**
+**Native platform build pipeline: IMPLEMENTED; CI execution pending.**
+**iOS native build: NOT VERIFIED until the new workflow completes successfully.**
 **Production release: OUT OF SCOPE and NOT APPROVED.**
 
 The repository already contained user changes in `App.tsx`, `package.json`, `package-lock.json`, `scripts/test-academy-client.mjs`, and `src/api/academy-client.ts`, plus untracked documentation. Those changes were preserved. The only additional app-config correction was removal of the schema-invalid `expo.android.minSdkVersion`; `expo-build-properties` continues to generate Android min SDK 26, confirmed in the generated Gradle properties. No package or lockfile changes were made by this correction. No commit, push, tag, EAS action, production configuration, or credential operation was performed.
@@ -238,11 +238,11 @@ The Android build log confirms the generated `android/app/build/outputs/apk/debu
 
 ### 12.4 Acceptance decision
 
-**Local CNG generation: PASS.**  
-**Mobile source gate: PASS.**  
-**Android debug native compilation and artifact upload: PASS.**  
-**iOS Simulator native compilation and artifact upload: PASS.**  
-**Backend-connected learner journey: NOT VERIFIED (API endpoint not configured in CI).**  
+**Local CNG generation: PASS.**
+**Mobile source gate: PASS.**
+**Android debug native compilation and artifact upload: PASS.**
+**iOS Simulator native compilation and artifact upload: PASS.**
+**Backend-connected learner journey: NOT VERIFIED (API endpoint not configured in CI).**
 **Device signing, store distribution, and production release: NOT RUN / NOT APPROVED.**
 
 At the final repository check, `HEAD` and `origin/feat/mobile-android-ci` both resolved to `be1f16f07f8de9b32de51a9cc861846220701be7`. Existing user modifications in `App.tsx`, `scripts/test-academy-client.mjs`, and `src/api/academy-client.ts`, together with the untracked `docs/` directory, remain preserved. This evidence update is local only and has not been committed or pushed.
