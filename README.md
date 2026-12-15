@@ -1,195 +1,97 @@
 # Nabuuma Mobile
 
-The Nabuuma Hospitality Academy mobile learner application. The app provides an authenticated mobile entry point to published Academy courses, structured lessons, enrolment, learner progress actions and certificates.
+The `nabuuma-mobile` repository contains the Nabuuma mobile application. The package is configured with Expo and React Native; its package manifest does not provide a description field.
 
-Repository: [mavadojunior/Nabuuma-Mobile](https://github.com/mavadojunior/Nabuuma-Mobile)
+## Confirmed package stack
 
-## Current status
+### Runtime dependencies
+- `expo`: `~58.1.3`
+- `expo-build-properties`: `~58.0.12`
+- `expo-dev-client`: `~58.0.23`
+- `expo-status-bar`: `~58.0.6`
+- `expo-system-ui`: `~58.0.7`
+- `react`: `19.3.0`
+- `react-native`: `0.88.2`
+- `react-native-auth0`: `^6.2.0`
 
-This repository contains an Expo / React Native application targeting Android and iOS. The current implementation includes:
+### Development dependencies
+- `@types/react`: `~19.3.0`
+- `typescript`: `~6.0.3`
 
-- Auth0-based sign-in and sign-out using the `nabuuma://` callback scheme.
-- Authenticated requests to the Nabuuma Academy API using the access token supplied by the Auth0 SDK.
-- Published-course discovery.
-- Course enrolment and published lesson retrieval.
-- Structured lesson rendering for headings, paragraphs, ordered/unordered lists and note, key-point and caution callouts.
-- Lesson-completion requests and course-completion/certificate flows.
-- Certificate listing.
-- Android debug-build automation through GitHub Actions.
-
-The learner progress screen currently tracks completed lesson IDs in application state during the active session. The API client sends progress updates, but reopening a course does not yet hydrate previously saved lesson progress into the screen. Do not interpret the current UI state as a complete offline or cross-session progress-sync implementation.
-
-The Android workflow creates a **debug APK** for CI verification. It is not a production release workflow. EAS development, preview and production profiles are defined in `eas.json`; account/project configuration and release authorization are separate prerequisites.
-
-## Knowledge Reader
-
-The authenticated learner home includes **Open Knowledge**. Knowledge Reader V1 resolves the organisation's current published snapshot, browses its units, opens structured learning content, and searches within that current snapshot. It displays source edition, source hash and section-anchor provenance with each opened unit.
-
-The mobile client uses these authenticated endpoints:
-
-- GET /api/v1/knowledge/current
-- GET /api/v1/knowledge/search?q=...
-
-Knowledge publication, rights approval, technical/editorial review and snapshot activation remain backend-controlled. The mobile application has no import, review, rights-approval or publication mutation capability. Learner responses omit internal rights and reviewer records.
-
-## Technology
-
-- Expo SDK 58
-- React Native 0.88
-- TypeScript
-- Auth0 React Native SDK
-- Expo Application Services (EAS) build profiles
-- Fastify Academy API integration
-
-The Android minimum SDK is intentionally set to API 26 (Android 8.0). Do not lower or bypass this requirement without a reviewed compatibility decision.
-
-## Requirements
-
-- Node.js 22 or a version supported by the installed Expo SDK and project lockfile.
-- npm.
-- Android Studio / Android SDK and a compatible JDK for local Android native builds.
-- An Auth0 Native Application configured with the Nabuuma callback scheme.
-- Access to a deployed Nabuuma Academy API for authenticated course operations.
-
-For iOS native builds, use macOS with the supported Xcode toolchain. Expo Go is not a substitute for a development build when testing the Auth0 native integration.
-
-## Configuration
-
-Create an untracked local environment file:
-
-```sh
-cp .env.example .env.local
+### Dependency overrides
+```json
+{
+  "@expo/fingerprint": {
+    "minimatch": "11.0.10"
+  },
+  "@expo/metro": {
+    "metro": {
+      "ws": "7.5.14"
+    }
+  },
+  "terser": "5.51.4"
+}
 ```
 
-Set the following values in `.env.local`:
+## Available npm scripts
 
-| Variable | Purpose |
-|---|---|
-| `EXPO_PUBLIC_AUTH0_DOMAIN` | Auth0 tenant domain |
-| `EXPO_PUBLIC_AUTH0_AUDIENCE` | API audience requested during authentication |
-| `EXPO_PUBLIC_AUTH0_CLIENT_ID` | Auth0 Native Application client ID |
-| `EXPO_PUBLIC_NABUUMA_API_BASE_URL` | Absolute origin of the Academy API |
+These names and commands are taken directly from `package.json`:
 
-Use the Auth0 application and API values issued for the environment being tested. The callback scheme is `nabuuma`; the configured Auth0 application must allow the corresponding Android/iOS callback and logout URLs.
-
-**Security:** every `EXPO_PUBLIC_*` value is bundled into the client application and is visible to app users. These variables may contain public client configuration only. Never place database passwords, Auth0 client secrets, management tokens, signing keys, service-role keys or other private credentials in the mobile app or its environment variables.
-
-The API base URL must use HTTPS outside local development. HTTP is accepted only for loopback development addresses. The client rejects URLs containing credentials, a path, query string or fragment.
-
-## Install and run
-
-```sh
-npm ci
-npm run start
+```json
+{
+  "android": "expo run:android",
+  "ios": "expo run:ios",
+  "start": "expo start",
+  "test:academy-client": "node scripts/test-academy-client.mjs",
+  "test:android-security": "node scripts/test-android-release-security-plugin.mjs",
+  "test:api-client": "node scripts/test-academy-client.mjs",
+  "test:local-api-preflight": "node --test tests/local-api-preflight.test.mjs",
+  "typecheck": "tsc --noEmit",
+  "verify:local-api": "node scripts/verify-local-api.mjs",
+  "verify:mobile-source": "npm run test:local-api-preflight && npm run typecheck && npm run test:academy-client && npx expo install --check && npm run test:android-security",
+  "web": "expo start --web"
+}
 ```
 
-Run on a locally configured Android device/emulator:
+The `verify:mobile-source` script chains the local API preflight test, TypeScript typecheck, Academy client test, Expo dependency check, and Android security test. The presence of a script documents an available check; it does not by itself assert that the check has passed in the current environment.
 
-```sh
-npm run android
-```
+## Git state recorded for this README
 
-Run on iOS (macOS and Xcode required):
+- Branch: `feat/mobile-android-ci`
+- Full HEAD: `8e4c34b5d95235adbe919da1e84454c46645e03d`
+- Configured upstream: `origin/pr/mobile-android-ci-sync-2`
+- Comparison target: `origin/feat/mobile-android-ci` (cached local remote-tracking ref)
+- Divergence: `8` commits ahead and `0` behind, using `git rev-list --left-right --count origin/feat/mobile-android-ci...HEAD`.
+- Ahead commits:
+  - `8e4c34b docs(mobile): trim trailing whitespace in milestone audit docs`
+  - `fb499be chore(repo): ignore .artifacts directory`
+  - `71681f6 docs(mobile): add README, icon guide, and December audit milestones`
+  - `c0f72dc feat(mobile): add KnowledgeReader component`
+  - `8ccfa42 ci(mobile): add Android debug workflow, release security, and branch rules`
+  - `c2e05b9 feat(mobile): add Nabuuma adaptive/icon assets and update app identity`
+  - `9738e2f feat(mobile): update Academy learner client, preflight, and tests`
+  - `a56359a chore(mobile): reconcile Expo 58.1.3 deps and security overrides`
 
-```sh
-npm run ios
-```
+The comparison above uses the locally cached remote-tracking ref; no fetch was performed as part of this documentation update. The GitHub Actions workflows that declare `pull_request` triggers include `feat/mobile-android-ci` among their target branches. This describes CI triggers, not PR creation or automatic merging.
 
-The Auth0 integration requires a native development build. Generate native projects when needed with Expo prebuild; generated `android/` and `ios/` directories are intentionally excluded from version control.
+## GitHub Actions workflows
 
-## Validation
+Workflow files present in `.github/workflows`:
+- `android-debug-build.yml`
+- `ios-cng-build.yml`
+- `mobile-source-gate.yml`
+- `react-native-dependency-experiment.yml`
+- `v8_proof_build.yml`
+- `v9_proof_build.yml`
 
-Run the checks before opening a pull request:
+The mobile source gate runs source checks. The Android debug workflow validates mobile source and builds/uploads a debug APK. The iOS CNG workflow validates source and builds an unsigned iOS Simulator app. The React Native dependency experiment is manually dispatched. The v8 and v9 proof-build workflows are also manually dispatched and concern document proof builds.
 
-```sh
-npm run test:local-api-preflight
-npm run typecheck
-npm run test:academy-client
-npm run test:android-security
-npx expo install --check
-npm run verify:local-api
-```
+## Local repository safety
 
-The consolidated source validation command is:
+- Keep `.env.local` out of version control; `.gitignore` contains an explicit `.env.local` ignore rule.
+- `.artifacts/` is ignored by `.gitignore`.
+- Do not place private credentials in files or configuration intended for inclusion in a mobile application.
 
-```sh
-npm run verify:mobile-source
-```
+## Current dependency note
 
-For a broader environment check, run:
-
-```sh
-npx expo-doctor@latest
-```
-
-## Android CI
-
-The workflow is [Android Debug Build](.github/workflows/android-debug-build.yml). It runs for pull requests and pushes targeting `main`, `master` or `feat/mobile-android-ci`, and can also be started manually.
-
-The workflow:
-
-1. Checks out the source.
-2. Sets up Node.js 22 and Java 21.
-3. Validates required public Auth0 configuration.
-4. Validates the configured API origin when present.
-5. Installs dependencies with `npm ci`.
-6. Runs `npm run verify:mobile-source`.
-7. Generates the Android project with Expo prebuild.
-8. Verifies Android release-security configuration.
-9. Assembles a debug APK.
-10. Uploads the APK as a seven-day workflow artifact.
-
-Configure these GitHub **Actions repository variables** for the intended CI environment:
-
-- `EXPO_PUBLIC_AUTH0_DOMAIN`
-- `EXPO_PUBLIC_AUTH0_AUDIENCE`
-- `EXPO_PUBLIC_AUTH0_CLIENT_ID`
-- `EXPO_PUBLIC_NABUUMA_API_BASE_URL` (optional for auth/UI smoke builds; required for Academy API operations)
-
-Do not configure secrets as `EXPO_PUBLIC_*` values. The workflow uses repository variables because the values are public client configuration.
-
-## EAS profiles and release handoff
-
-The EAS profiles are:
-
-- `development`: internal Android APK with a development client.
-- `preview`: internal Android APK.
-- `production`: production environment and automatic version increment.
-
-See [RELEASE-HANDOFF.md](RELEASE-HANDOFF.md) for the required EAS environment variables and authorised build commands. A profile definition does not mean an EAS project is linked, credentials are available, or a production build has been authorised.
-
-## Repository branch protection
-
-The active GitHub ruleset **Protect mobile integration branches** protects feat/mobile-android-ci, main and master. It requires pull requests, linear history and resolved review threads, and blocks branch deletion and force pushes. It currently requires zero formal approvals because the repository has one visible contributor; this does not replace human review as a project practice.
-
-The ruleset intentionally has no required status-check name yet. See [docs/BRANCH-RULESET.md](docs/BRANCH-RULESET.md) for the exact scope, ruleset ID and CI-gating rationale.
-
-## Project layout
-
-```text
-.
-├── .github/workflows/       # Android debug CI
-├── assets/                  # App and adaptive icon assets
-├── docs/                    # Technical, identity and release documentation
-├── plugins/                 # Expo config plugins
-├── scripts/                 # Validation and security checks
-├── src/api/                 # Typed Academy API client and payload validation
-├── tests/                   # Client and configuration tests
-├── App.tsx                  # Authenticated learner application
-├── app.json                 # Expo application and native plugin configuration
-├── eas.json                 # EAS build profiles
-└── RELEASE-HANDOFF.md       # EAS configuration and release handoff
-```
-
-## Architecture boundaries
-
-- Authentication is performed by Auth0; the mobile app does not issue or validate its own identity tokens.
-- Academy requests use the typed API client and send the Auth0 access token as a Bearer token.
-- Tenant authorization, course publication, enrolment rules, progress persistence and certificate issuance belong to the backend.
-- The mobile client must not contain database credentials, service-role shortcuts or privileged publication logic.
-- Structured lesson content is rendered from the supported Academy content-block contract. Do not add arbitrary HTML execution or dynamic script rendering.
-- Book publication and mobile application release are separate workflows. Manuscript-derived learning content must only be delivered through the backend's approved rights, review and publication controls.
-
-## License
-
-This repository is distributed under the [MIT License](LICENSE).
+The manifest's `@expo/fingerprint` override currently pins `minimatch` to `11.0.10`. This README records the checked-in manifest value, not a later or proposed version.
