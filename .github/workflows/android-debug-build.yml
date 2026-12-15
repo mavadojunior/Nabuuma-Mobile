@@ -1,6 +1,8 @@
 name: Android Debug Build
 
 on:
+  pull_request:
+    branches: [main, master, feat/mobile-android-ci]
   push:
     branches: [main, master, feat/mobile-android-ci]
   workflow_dispatch:
