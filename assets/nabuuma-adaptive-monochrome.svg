@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<g transform="translate(128 192) scale(.68)" fill="white" stroke="white" stroke-linecap="round" stroke-linejoin="round">
+<path d="M275 610 C205 560 235 365 337 230 C435 100 575 85 652 165 C727 243 700 400 638 530 C550 700 355 720 275 610Z" fill="none" stroke-width="26"/>
+<path d="M565 160 C590 45 690 15 768 65 C845 115 872 220 840 315" fill="none" stroke-width="26"/>
+<path d="M585 140 C760 140 890 275 890 450 C890 625 755 735 575 725 C465 720 370 675 315 610" fill="none" stroke-width="26"/>
+<g stroke-width="8">
+<ellipse cx="465" cy="315" rx="34" ry="52" transform="rotate(35 465 315)"/><ellipse cx="425" cy="415" rx="34" ry="52" transform="rotate(35 425 415)"/><ellipse cx="385" cy="515" rx="34" ry="52" transform="rotate(35 385 515)"/>
+<ellipse cx="285" cy="700" rx="29" ry="44" transform="rotate(-8 285 700)"/><ellipse cx="455" cy="760" rx="29" ry="44" transform="rotate(-5 455 760)"/><ellipse cx="615" cy="715" rx="29" ry="44" transform="rotate(26 615 715)"/><ellipse cx="365" cy="865" rx="29" ry="44" transform="rotate(35 365 865)"/><ellipse cx="545" cy="875" rx="29" ry="44" transform="rotate(35 545 875)"/>
+</g></g></svg>

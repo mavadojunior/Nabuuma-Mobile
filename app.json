@@ -14,9 +14,8 @@
     "android": {
       "package": "com.nabuuma.app",
       "adaptiveIcon": {
-        "backgroundColor": "#F8FAFC",
+        "backgroundColor": "#071D26",
         "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false
@@ -40,7 +39,8 @@
           }
         }
       ],
-      "./plugins/with-android-release-security"
+      "./plugins/with-android-release-security",
+      "expo-status-bar"
     ]
   }
 }

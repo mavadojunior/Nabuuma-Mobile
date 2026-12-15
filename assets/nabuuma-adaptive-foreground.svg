@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs><linearGradient id="ivory" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF8E8"/><stop offset=".55" stop-color="#D9C9A5"/><stop offset="1" stop-color="#FFF3D5"/></linearGradient><linearGradient id="bean" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F6B45E"/><stop offset=".35" stop-color="#A84E1C"/><stop offset=".68" stop-color="#6C2D13"/><stop offset="1" stop-color="#E58A35"/></linearGradient>
+<g id="coffeeBean"><ellipse cx="0" cy="0" rx="34" ry="52" fill="url(#bean)" stroke="#6D351B" stroke-width="4"/><path d="M-3 -42 C-19 -14 18 12 2 43" fill="none" stroke="#3E2117" stroke-width="6" stroke-linecap="round"/><path d="M-13 -36 C-24 -10 9 11 -5 34" fill="none" stroke="#F7C17A" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/></g></defs>
+<g transform="translate(128 192) scale(.68)">
+<path d="M275 610 C205 560 235 365 337 230 C435 100 575 85 652 165 C727 243 700 400 638 530 C550 700 355 720 275 610Z" fill="none" stroke="url(#ivory)" stroke-width="24" stroke-linecap="round"/>
+<path d="M565 160 C590 45 690 15 768 65 C845 115 872 220 840 315" fill="none" stroke="url(#ivory)" stroke-width="24" stroke-linecap="round"/>
+<path d="M585 140 C760 140 890 275 890 450 C890 625 755 735 575 725 C465 720 370 675 315 610" fill="none" stroke="url(#ivory)" stroke-width="24" stroke-linecap="round"/>
+<g transform="translate(465 315) rotate(35)"><use href="#coffeeBean"/></g>
+<g transform="translate(425 415) rotate(35)"><use href="#coffeeBean"/></g>
+<g transform="translate(385 515) rotate(35)"><use href="#coffeeBean"/></g>
+<g transform="translate(285 700) rotate(-8) scale(.85)"><use href="#coffeeBean"/></g>
+<g transform="translate(455 760) rotate(-5) scale(.85)"><use href="#coffeeBean"/></g>
+<g transform="translate(615 715) rotate(26) scale(.85)"><use href="#coffeeBean"/></g>
+<g transform="translate(365 865) rotate(35) scale(.85)"><use href="#coffeeBean"/></g>
+<g transform="translate(545 875) rotate(35) scale(.85)"><use href="#coffeeBean"/></g>
+</g></svg>

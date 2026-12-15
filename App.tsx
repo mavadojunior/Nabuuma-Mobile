@@ -20,6 +20,7 @@ import {
   type AcademyLessonContent,
 } from "./src/api/academy-client";
 import { Auth0Provider, useAuth0 } from "react-native-auth0";
+import { KnowledgeReader } from "./src/knowledge/KnowledgeReader";
 
 const AUTH0_DOMAIN = process.env.EXPO_PUBLIC_AUTH0_DOMAIN?.trim();
 const AUTH0_CLIENT_ID = process.env.EXPO_PUBLIC_AUTH0_CLIENT_ID?.trim();
@@ -82,6 +83,7 @@ function HomeScreen() {
   const [certificates, setCertificates] = useState<AcademyCertificate[]>([]);
   const [issuedCertificate, setIssuedCertificate] = useState<AcademyCertificate | null>(null);
   const [showCertificates, setShowCertificates] = useState(false);
+  const [showKnowledge, setShowKnowledge] = useState(false);
   const [busyAction, setBusyAction] = useState<string | null>(null);
   const [academyError, setAcademyError] = useState<string | null>(null);
 
@@ -205,6 +207,7 @@ function HomeScreen() {
     setCompletedLessonIds([]);
     setIssuedCertificate(null);
     setShowCertificates(false);
+    setShowKnowledge(false);
     setAcademyError(null);
   };
 
@@ -220,10 +223,17 @@ function HomeScreen() {
     try {
       await clearSession({}, { customScheme: "nabuuma" });
       setCourses([]);
+      setHasLoadedCourses(false);
       setActiveCourse(null);
       setActiveEnrolment(null);
-      setCertificates([]);
+      setLessons([]);
       setCompletedLessonIds([]);
+      setCertificates([]);
+      setIssuedCertificate(null);
+      setShowCertificates(false);
+      setShowKnowledge(false);
+      setAcademyError(null);
+      setBusyAction(null);
     } catch {
       // Authentication state/error is exposed by useAuth0().
     }
@@ -243,7 +253,11 @@ function HomeScreen() {
       <StatusBar style="dark" />
       <ScrollView contentContainerStyle={styles.screen} keyboardShouldPersistTaps="handled">
         <Text style={styles.title}>Nabuuma</Text>
-        {error ? <Text accessibilityRole="alert" style={styles.errorText}>Authentication failed. Please try again.</Text> : null}
+        {error ? (
+          <Text accessibilityRole="alert" style={styles.errorText}>
+            Authentication failed. Please try again.
+          </Text>
+        ) : null}
 
         {user ? (
           <View style={styles.profileContainer}>
@@ -252,7 +266,9 @@ function HomeScreen() {
             {user.email ? <Text style={styles.emailText}>{user.email}</Text> : null}
             {academyError ? <Text accessibilityRole="alert" style={styles.errorText}>{academyError}</Text> : null}
 
-            {activeCourse ? (
+            {showKnowledge ? (
+              <KnowledgeReader createClient={getClient} onBack={() => setShowKnowledge(false)} />
+            ) : activeCourse ? (
               <View style={styles.academySection}>
                 <View style={styles.inlineButton}>
                   <Button title="Back to courses" color="#475569" onPress={handleBackToCourses} />
@@ -315,7 +331,15 @@ function HomeScreen() {
               </View>
             ) : (
               <View style={styles.academySection}>
-                <Text style={styles.sectionTitle}>Academy courses</Text>
+                <Text style={styles.sectionTitle}>Academy learning</Text>
+                <View style={styles.inlineButton}>
+                  <Button
+                    title="Open Knowledge"
+                    color="#0F766E"
+                    disabled={busyAction !== null}
+                    onPress={() => { setShowKnowledge(true); setAcademyError(null); }}
+                  />
+                </View>
                 <View style={styles.inlineButton}>
                   <Button
                     title={busyAction === "courses" ? "Loading courses..." : "Browse courses"}
