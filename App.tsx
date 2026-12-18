@@ -4,6 +4,7 @@ import {
   ActivityIndicator,
   Button,
   Image,
+  Linking,
   SafeAreaView,
   ScrollView,
   StyleSheet,
@@ -34,6 +35,7 @@ const requireConfiguration = (value: string | undefined, name: string): string =
 const domain = requireConfiguration(AUTH0_DOMAIN, "EXPO_PUBLIC_AUTH0_DOMAIN");
 const clientId = requireConfiguration(AUTH0_CLIENT_ID, "EXPO_PUBLIC_AUTH0_CLIENT_ID");
 const audience = requireConfiguration(AUTH0_AUDIENCE, "EXPO_PUBLIC_AUTH0_AUDIENCE");
+const GALAXY_BOOK_SMART_SWITCH_URL = "https://apps.microsoft.com/detail/9PJ0J9KQWCLB";
 
 const renderLessonContent = (content: AcademyLessonContent): ReactNode => {
   if (content.blocks.length === 0) {
@@ -84,6 +86,7 @@ function HomeScreen() {
   const [showCertificates, setShowCertificates] = useState(false);
   const [busyAction, setBusyAction] = useState<string | null>(null);
   const [academyError, setAcademyError] = useState<string | null>(null);
+  const [resourceError, setResourceError] = useState<string | null>(null);
 
   const getClient = (): AcademyApiClient => {
     if (!NABUUMA_API_BASE_URL) {
@@ -216,6 +219,21 @@ function HomeScreen() {
     }
   };
 
+  const handleOpenGalaxyBookResource = async (): Promise<void> => {
+    setResourceError(null);
+    try {
+      const supported = await Linking.canOpenURL(GALAXY_BOOK_SMART_SWITCH_URL);
+      if (!supported) {
+        setResourceError("No browser is available to open this link. Visit the Microsoft Store on a Windows PC and search for Galaxy Book Smart Switch.");
+        return;
+      }
+
+      await Linking.openURL(GALAXY_BOOK_SMART_SWITCH_URL);
+    } catch {
+      setResourceError("Could not open the Microsoft Store page. Try again, or search for Galaxy Book Smart Switch in the Microsoft Store on a Windows PC.");
+    }
+  };
+
   const handleLogout = async (): Promise<void> => {
     try {
       await clearSession({}, { customScheme: "nabuuma" });
@@ -332,6 +350,25 @@ function HomeScreen() {
                     onPress={() => { void handleLoadCertificates(); }}
                   />
                 </View>
+                <View style={styles.resourceCard}>
+                  <Text style={styles.resourceEyebrow}>EXTERNAL SOFTWARE · WINDOWS</Text>
+                  <Text style={styles.resourceTitle}>Galaxy Book Smart Switch</Text>
+                  <Text style={styles.courseDescription}>
+                    Third-party Samsung software for transferring data between Windows PCs. It is not a Nabuuma product or a mobile app. The link opens the Microsoft Store page in your device's browser; installation is for Windows PCs.
+                  </Text>
+                  <View style={styles.inlineButton}>
+                    <Button
+                      title="Open Microsoft Store in browser"
+                      color="#475569"
+                      onPress={() => { void handleOpenGalaxyBookResource(); }}
+                    />
+                  </View>
+                  {resourceError ? (
+                    <Text accessibilityRole="alert" style={styles.errorText}>
+                      {resourceError}
+                    </Text>
+                  ) : null}
+                </View>
                 {busyAction ? <ActivityIndicator size="small" color="#0F766E" style={styles.courseLoader} /> : null}
                 {hasLoadedCourses && courses.length === 0 && !academyError ? <Text style={styles.mutedText}>No published courses are available at the moment.</Text> : null}
                 {courses.map((course) => (
@@ -392,6 +429,9 @@ const styles = StyleSheet.create({
   welcomeText: { marginBottom: 8, color: "#0F172A", fontSize: 22, fontWeight: "600" },
   emailText: { marginBottom: 20, color: "#475569", fontSize: 15 },
   courseCard: { width: "100%", marginVertical: 8, padding: 16, borderRadius: 12, backgroundColor: "#FFFFFF" },
+  resourceCard: { width: "100%", marginTop: 24, padding: 16, borderRadius: 12, borderWidth: 1, borderColor: "#CBD5E1", backgroundColor: "#FFFFFF" },
+  resourceEyebrow: { color: "#64748B", fontSize: 11, fontWeight: "700", letterSpacing: 0.8 },
+  resourceTitle: { marginTop: 6, color: "#0F172A", fontSize: 17, fontWeight: "700" },
   courseTitle: { color: "#0F172A", fontSize: 17, fontWeight: "600" },
   courseDescription: { marginTop: 6, color: "#475569", fontSize: 14 },
   lessonCard: { width: "100%", marginVertical: 8, padding: 16, borderRadius: 12, backgroundColor: "#FFFFFF" },
