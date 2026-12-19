@@ -1,9 +1,11 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { StatusBar } from "expo-status-bar";
 import {
   ActivityIndicator,
+  AppState,
   Button,
   Image,
+  Linking,
   SafeAreaView,
   ScrollView,
   StyleSheet,
@@ -34,6 +36,29 @@ const requireConfiguration = (value: string | undefined, name: string): string =
 const domain = requireConfiguration(AUTH0_DOMAIN, "EXPO_PUBLIC_AUTH0_DOMAIN");
 const clientId = requireConfiguration(AUTH0_CLIENT_ID, "EXPO_PUBLIC_AUTH0_CLIENT_ID");
 const audience = requireConfiguration(AUTH0_AUDIENCE, "EXPO_PUBLIC_AUTH0_AUDIENCE");
+const AUTH0_CALLBACK_URI = "nabuuma://dev-lhgi27ewkdcqtyek.us.auth0.com/android/com.nabuuma.app/callback";
+
+type AuthDiagnosticStage =
+  | "idle"
+  | "authorize_requested"
+  | "external_handoff_observed"
+  | "callback_return_observed"
+  | "authorize_completed"
+  | "rejected_before_handoff"
+  | "rejected_after_handoff"
+  | "rejected_after_callback";
+
+const sanitizeAuthDiagnostic = (value: unknown): string => {
+  if (typeof value !== "string" || !value.trim()) return "unavailable";
+  return value
+    .replace(/Bearer\s+[^\s,;]+/gi, "Bearer [REDACTED]")
+    .replace(/\beyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\b/g, "[REDACTED_TOKEN]")
+    .replace(/((?:access_token|id_token|refresh_token|client_id|clientId|authorization|code|state)=)[^&#\s]*/gi, "$1[REDACTED]")
+    .replace(/(authorization\s*[:=]\s*)[^\s,;]+/gi, "$1[REDACTED]")
+    .replace(clientId, "[REDACTED_CLIENT_ID]")
+    .replace(/[\r\n\t]+/g, " ")
+    .slice(0, 240);
+};
 
 const renderLessonContent = (content: AcademyLessonContent): ReactNode => {
   if (content.blocks.length === 0) {
@@ -73,6 +98,42 @@ const renderLessonContent = (content: AcademyLessonContent): ReactNode => {
 
 function HomeScreen() {
   const { authorize, clearSession, getCredentials, error, isLoading, user } = useAuth0();
+  const [authDiagnosticStage, setAuthDiagnosticStage] = useState<AuthDiagnosticStage>("idle");
+
+  useEffect(() => {
+    if (!__DEV__) return;
+
+    const appStateSubscription = AppState.addEventListener("change", (nextState) => {
+      if (nextState === "background") {
+        setAuthDiagnosticStage((current) =>
+          current === "authorize_requested" ? "external_handoff_observed" : current,
+        );
+      }
+    });
+    const callbackSubscription = Linking.addEventListener("url", ({ url }) => {
+      const callbackWithoutQuery = url.split(/[?#]/, 1)[0].replace(/\/$/, "");
+      if (callbackWithoutQuery === AUTH0_CALLBACK_URI) {
+        setAuthDiagnosticStage((current) =>
+          current === "authorize_requested" || current === "external_handoff_observed"
+            ? "callback_return_observed"
+            : current,
+        );
+      }
+    });
+
+    void Linking.getInitialURL()
+      .then((url) => {
+        if (url && url.split(/[?#]/, 1)[0].replace(/\/$/, "") === AUTH0_CALLBACK_URI) {
+          setAuthDiagnosticStage("callback_return_observed");
+        }
+      })
+      .catch(() => undefined);
+
+    return () => {
+      appStateSubscription.remove();
+      callbackSubscription.remove();
+    };
+  }, []);
   const [courses, setCourses] = useState<AcademyCourse[]>([]);
   const [hasLoadedCourses, setHasLoadedCourses] = useState(false);
   const [activeCourse, setActiveCourse] = useState<AcademyCourse | null>(null);
@@ -209,9 +270,20 @@ function HomeScreen() {
   };
 
   const handleLogin = async (): Promise<void> => {
+    if (__DEV__) setAuthDiagnosticStage("authorize_requested");
     try {
       await authorize({ audience, scope: "openid profile email" }, { customScheme: "nabuuma" });
+      if (__DEV__) setAuthDiagnosticStage("authorize_completed");
     } catch {
+      if (__DEV__) {
+        setAuthDiagnosticStage((current) =>
+          current === "callback_return_observed"
+            ? "rejected_after_callback"
+            : current === "external_handoff_observed"
+              ? "rejected_after_handoff"
+              : "rejected_before_handoff",
+        );
+      }
       // Authentication state/error is exposed by useAuth0().
     }
   };
@@ -244,6 +316,14 @@ function HomeScreen() {
       <ScrollView contentContainerStyle={styles.screen} keyboardShouldPersistTaps="handled">
         <Text style={styles.title}>Nabuuma</Text>
         {error ? <Text accessibilityRole="alert" style={styles.errorText}>Authentication failed. Please try again.</Text> : null}
+        {__DEV__ && error ? (
+          <View style={styles.authDiagnostic} accessibilityLabel="Development authentication diagnostics">
+            <Text style={styles.authDiagnosticTitle}>Auth0 development diagnostics</Text>
+            <Text style={styles.authDiagnosticText}>Phase: {authDiagnosticStage}</Text>
+            <Text style={styles.authDiagnosticText}>Error code: {sanitizeAuthDiagnostic(error.code)}</Text>
+            <Text style={styles.authDiagnosticText}>Error message: {sanitizeAuthDiagnostic(error.message)}</Text>
+          </View>
+        ) : null}
 
         {user ? (
           <View style={styles.profileContainer}>
@@ -383,6 +463,9 @@ const styles = StyleSheet.create({
   title: { marginBottom: 20, color: "#0F172A", fontSize: 28, fontWeight: "700" },
   subtitle: { marginBottom: 30, color: "#475569", fontSize: 16, textAlign: "center" },
   errorText: { marginVertical: 12, color: "#B91C1C", fontSize: 14, textAlign: "center" },
+  authDiagnostic: { width: "100%", marginVertical: 12, padding: 12, borderRadius: 8, backgroundColor: "#E2E8F0" },
+  authDiagnosticTitle: { color: "#0F172A", fontSize: 13, fontWeight: "700" },
+  authDiagnosticText: { marginTop: 4, color: "#334155", fontSize: 12 },
   profileContainer: { width: "100%", maxWidth: 520, alignItems: "center" },
   academySection: { width: "100%", alignItems: "stretch", marginBottom: 20 },
   sectionTitle: { marginTop: 12, marginBottom: 8, color: "#0F172A", fontSize: 20, fontWeight: "700" },
