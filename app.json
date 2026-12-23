@@ -28,7 +28,7 @@
       [
         "react-native-auth0",
         {
-          "domain": "dev-lhgi27ewkdcqtyek.us.auth0.com",
+          "domain": "dev-mx31ddou0pt8543j.us.auth0.com",
           "customScheme": "nabuuma"
         }
       ],
