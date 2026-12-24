@@ -16,6 +16,12 @@ export interface AcademyLessonContent {
   readonly blocks: readonly AcademyLessonContentBlock[];
 }
 
+export interface AcademyLessonProgressSummary {
+  readonly status: AcademyLessonProgressStatus;
+  readonly progressPercent: number;
+  readonly lastActivityAt: string;
+}
+
 export interface AcademyLesson {
   readonly id: string;
   readonly courseId: string;
@@ -24,6 +30,7 @@ export interface AcademyLesson {
   readonly sequenceNumber: number;
   readonly estimatedDurationMinutes?: number;
   readonly isPublished: boolean;
+  readonly progress: AcademyLessonProgressSummary | null;
 }
 
 export interface AcademyEnrolment {
@@ -152,6 +159,22 @@ const parseLessonContent = (value: unknown): AcademyLessonContent => {
   return { schemaVersion: 1, blocks };
 };
 
+const parseLessonProgressSummary = (value: unknown): AcademyLessonProgressSummary => {
+  const row = asRecord(value);
+  if (typeof row.lastActivityAt !== "string" ||
+      !["NOT_STARTED", "IN_PROGRESS", "COMPLETED"].includes(String(row.status)) ||
+      typeof row.progressPercent !== "number" || !Number.isInteger(row.progressPercent) ||
+      row.progressPercent < 0 || row.progressPercent > 100 ||
+      !hasOnlyKeys(row, ["status", "progressPercent", "lastActivityAt"])) {
+    throw new AcademyApiError("INVALID_RESPONSE", "Academy lesson progress summary is invalid.");
+  }
+  return {
+    status: row.status as AcademyLessonProgressStatus,
+    progressPercent: row.progressPercent,
+    lastActivityAt: row.lastActivityAt,
+  };
+};
+
 const parseLesson = (value: unknown): AcademyLesson => {
   const row = asRecord(value);
   if (typeof row.id !== "string" || typeof row.courseId !== "string" ||
@@ -162,6 +185,9 @@ const parseLesson = (value: unknown): AcademyLesson => {
   if (row.estimatedDurationMinutes !== undefined && typeof row.estimatedDurationMinutes !== "number") {
     throw new AcademyApiError("INVALID_RESPONSE", "Academy lesson duration is invalid.");
   }
+  if (!("progress" in row)) {
+    throw new AcademyApiError("INVALID_RESPONSE", "Academy lesson progress summary is missing.");
+  }
   return {
     id: row.id,
     courseId: row.courseId,
@@ -170,6 +196,7 @@ const parseLesson = (value: unknown): AcademyLesson => {
     sequenceNumber: row.sequenceNumber,
     ...(typeof row.estimatedDurationMinutes === "number" ? { estimatedDurationMinutes: row.estimatedDurationMinutes } : {}),
     isPublished: row.isPublished,
+    progress: row.progress === null ? null : parseLessonProgressSummary(row.progress),
   };
 };
 

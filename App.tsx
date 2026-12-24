@@ -137,7 +137,11 @@ function HomeScreen() {
       setActiveCourse(course);
       setActiveEnrolment(enrolment);
       setLessons(publishedLessons.sort((left, right) => left.sequenceNumber - right.sequenceNumber));
-      setCompletedLessonIds([]);
+      setCompletedLessonIds(
+        publishedLessons
+          .filter((lesson) => lesson.progress?.status === "COMPLETED")
+          .map((lesson) => lesson.id),
+      );
       setShowCertificates(false);
       if (enrolment.status === "COMPLETED") {
         const learnerCertificates = await client.listCertificates();
