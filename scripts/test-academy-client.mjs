@@ -29,6 +29,11 @@ const lesson = {
   sequenceNumber: 1,
   estimatedDurationMinutes: 15,
   isPublished: true,
+  progress: {
+    status: "COMPLETED",
+    progressPercent: 65,
+    lastActivityAt: "2026-12-01T00:00:00.000Z",
+  },
 };
 const progress = {
   id: "progress-1",
@@ -63,7 +68,12 @@ try {
 
   assert.deepEqual(await client.listPublishedCourses(), [course]);
   assert.deepEqual(await client.enrolInCourse("course-1"), enrolment);
-  assert.deepEqual(await client.listLessons("course-1"), [lesson]);
+  const listedLessons = await client.listLessons("course-1");
+  assert.deepEqual(listedLessons, [lesson]);
+  assert.equal(listedLessons[0].progress.status, "COMPLETED");
+  assert.equal(listedLessons[0].progress.progressPercent, 65);
+  assert.equal("id" in listedLessons[0].progress, false, "lesson progress summary exposes no internal ID");
+  assert.equal("enrolmentId" in listedLessons[0].progress, false, "lesson progress summary exposes no enrolment ID");
   assert.deepEqual(await client.updateLessonProgress({
     courseId: "course-1",
     enrolmentId: "enrolment-1",
@@ -110,10 +120,25 @@ try {
   await assert.rejects(client.listPublishedCourses(), (error) => error.code === "INVALID_RESPONSE");
   globalThis.fetch = async () => new Response(JSON.stringify({ data: [{ id: 7 }] }), { status: 200 });
   await assert.rejects(client.listPublishedCourses(), (error) => error.code === "INVALID_RESPONSE");
-  globalThis.fetch = async () => new Response(JSON.stringify({ data: [{ ...lesson, content: {} }] }), { status: 200 });
+  globalThis.fetch = async () => new Response(JSON.stringify({ data: [{ ...lesson, progress: null }] }), { status: 200 });
+  const nonEnrolledLessons = await client.listLessons("course-1");
+  assert.equal(nonEnrolledLessons[0].progress, null, "non-enrolled learner receives nullable progress");
+
+  globalThis.fetch = async () => new Response(JSON.stringify({ data: [{ ...lesson, progress: {
+    status: "IN_PROGRESS", progressPercent: 100, lastActivityAt: "2026-12-01T00:00:00.000Z",
+  } }] }), { status: 200 });
+  const inProgressAt100 = await client.listLessons("course-1");
+  assert.equal(inProgressAt100[0].progress.status, "IN_PROGRESS", "100 percent alone does not infer completion");
+
+  globalThis.fetch = async () => new Response(JSON.stringify({ data: [{ ...lesson, progress: {
+    status: "COMPLETED", progressPercent: 100, lastActivityAt: "2026-12-01T00:00:00.000Z", id: "must-not-leak",
+  } }] }), { status: 200 });
+  await assert.rejects(client.listLessons("course-1"), (error) => error.code === "INVALID_RESPONSE");
+
+  globalThis.fetch = async () => new Response(JSON.stringify({ data: [{ ...lesson, content: {}, progress: null }] }), { status: 200 });
   const legacyLessons = await client.listLessons("course-1");
   assert.deepEqual(legacyLessons[0].content, { schemaVersion: 1, blocks: [] });
-  globalThis.fetch = async () => new Response(JSON.stringify({ data: [{ ...lesson, content: { schemaVersion: 1, blocks: [{ type: "html", html: "<script>unsafe()</script>" }] } }] }), { status: 200 });
+  globalThis.fetch = async () => new Response(JSON.stringify({ data: [{ ...lesson, content: { schemaVersion: 1, blocks: [{ type: "html", html: "<script>unsafe()</script>" }] }, progress: null }] }), { status: 200 });
   const unsupportedLessons = await client.listLessons("course-1");
   assert.deepEqual(unsupportedLessons[0].content, { schemaVersion: 1, blocks: [] });
   globalThis.fetch = async () => { throw new Error("sensitive transport detail"); };
@@ -146,6 +171,7 @@ try {
     "renderLessonContent(lesson.content)",
     "updateLessonProgress",
     "completeCourse",
+    'lesson.progress?.status === "COMPLETED"',
   ]) assert.ok(app.includes(expected), "learner journey includes " + expected);
   assert.ok(!app.includes("console.log(credentials.accessToken)"));
   const envExample = await readFile(new URL("../.env.example", import.meta.url), "utf8");
@@ -162,7 +188,7 @@ try {
     "EXPO_PUBLIC_NABUUMA_API_BASE_URL",
   ]) assert.ok(handoff.includes(name));
 
-  console.log("ACADEMY_LEARNER_JOURNEY=PASS assertions=59 skipped=0");
+  console.log("ACADEMY_LEARNER_JOURNEY=PASS assertions=65 skipped=0");
 } finally {
   globalThis.fetch = originalFetch;
   await rm(path, { force: true });
